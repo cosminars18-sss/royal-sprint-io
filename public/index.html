@@ -11,6 +11,7 @@
       background: #1a2433; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: #f4f6fa;
     }
     #gameCanvas { display: block; width: 100%; height: 100%; touch-action: none; }
+    #gameCanvas.sword-held { cursor: none; }
 
     #errorBanner {
       display: none; position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
@@ -22,21 +23,24 @@
     #hud { display: none; position: fixed; inset: 0; pointer-events: none; z-index: 10; }
     .hud-top-left { position: fixed; top: 14px; left: 14px; display: flex; flex-direction: column; gap: 8px; }
     .hud-pill {
-      background: rgba(16, 22, 32, 0.78); border: 1px solid rgba(255,215,102,0.28);
-      backdrop-filter: blur(8px); padding: 7px 12px; border-radius: 10px; font-size: 13px;
+      background: rgba(14, 20, 30, 0.80); border: 1px solid rgba(255,215,102,0.32);
+      backdrop-filter: blur(8px); padding: 7px 12px; border-radius: 12px; font-size: 13px;
       display: flex; align-items: center; gap: 10px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
     }
-    .hp-wrap { width: 180px; height: 12px; background: rgba(255,255,255,0.14); border-radius: 999px; overflow: hidden; }
-    #hpFill { width: 100%; height: 100%; background: linear-gradient(90deg, #e04355, #47d17c); transition: width 0.12s; }
-    #tierBadge { color: #ffd166; font-weight: 700; }
-    #netBadge { color: #facc15; font-size: 12px; font-weight: 700; }
+    .hp-wrap { width: 170px; height: 12px; background: rgba(255,255,255,0.14); border-radius: 999px; overflow: hidden; }
+    #hpFill { width: 100%; height: 100%; background: linear-gradient(90deg, #ef4444, #22c55e); transition: width 0.12s ease; }
+    #tierBadge { color: #ffd166; font-weight: 800; }
+    #killsText { color: #e2e8f0; font-weight: 600; }
+    #netBadge { color: #38bdf8; font-size: 12px; font-weight: 700; }
     #netBadge.online { color: #4ade80; }
-    #netBadge.offline { color: #f87171; }
+    #netBadge.offline { color: #fbbf24; }
 
     #leaderboard {
       position: fixed; top: 14px; right: 14px; width: 230px;
-      background: rgba(16, 22, 32, 0.78); border: 1px solid rgba(255,215,102,0.28);
+      background: rgba(14, 20, 30, 0.80); border: 1px solid rgba(255,215,102,0.32);
       backdrop-filter: blur(8px); border-radius: 12px; padding: 10px 12px; font-size: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
     }
     #leaderboard h3 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #ffd166; margin-bottom: 6px; }
     .lb-row { display: flex; justify-content: space-between; padding: 3px 6px; border-radius: 6px; }
@@ -44,58 +48,82 @@
 
     #evoBanner {
       display: none; position: fixed; top: 76px; left: 50%; transform: translateX(-50%);
-      background: rgba(24, 18, 8, 0.9); border: 1px solid #ffd166; color: #ffe59e;
-      padding: 8px 18px; border-radius: 999px; font-weight: 700; font-size: 14px;
-      box-shadow: 0 0 24px rgba(255,209,102,0.35);
+      background: rgba(24, 18, 8, 0.92); border: 2px solid #ffd166; color: #ffe59e;
+      padding: 8px 20px; border-radius: 999px; font-weight: 800; font-size: 14px;
+      box-shadow: 0 0 28px rgba(255,209,102,0.45);
+      letter-spacing: 0.03em;
+    }
+
+    #sliceHint {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: rgba(14, 20, 30, 0.72); border: 1px solid rgba(255,255,255,0.16);
+      color: #cbd5e1; padding: 6px 14px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.05em; text-transform: uppercase;
     }
 
     #sprintBtn {
-      pointer-events: auto; position: fixed; right: 22px; bottom: 24px;
-      width: 116px; height: 54px; border-radius: 14px; border: 1px solid rgba(255,215,102,0.35);
-      background: rgba(25, 42, 68, 0.88); color: #fff; font-weight: 700; font-size: 13px;
-      overflow: hidden; cursor: pointer;
+      pointer-events: auto; position: fixed; right: 22px; bottom: 22px;
+      width: 124px; height: 54px; border-radius: 14px; border: 2px solid rgba(255,215,102,0.45);
+      background: linear-gradient(180deg, rgba(30,58,95,0.92), rgba(15,23,42,0.92));
+      color: #fff; font-weight: 800; font-size: 13px; letter-spacing: 0.05em;
+      overflow: hidden; cursor: pointer; box-shadow: 0 8px 20px rgba(0,0,0,0.4);
     }
     #sprintFill {
       position: absolute; left: 0; bottom: 0; width: 100%; height: 100%;
-      background: linear-gradient(90deg, rgba(56,189,248,0.55), rgba(250,204,21,0.55));
+      background: linear-gradient(90deg, rgba(56,189,248,0.6), rgba(250,204,21,0.6));
       transform-origin: left center; pointer-events: none;
     }
-    #sprintLabel { position: relative; z-index: 1; }
+    #sprintLabel { position: relative; z-index: 1; text-shadow: 0 1px 4px rgba(0,0,0,0.7); }
 
     #joyZone {
       pointer-events: auto; position: fixed; left: 22px; bottom: 22px;
-      width: 120px; height: 120px; border-radius: 50%;
-      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22);
+      width: 116px; height: 116px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(30,58,95,0.35), rgba(15,23,42,0.62));
+      border: 2px solid rgba(125,211,252,0.42);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.35);
     }
     #joyKnob {
-      position: absolute; left: 36px; top: 36px; width: 48px; height: 48px; border-radius: 50%;
-      background: rgba(255,255,255,0.4);
+      position: absolute; left: 34px; top: 34px; width: 48px; height: 48px; border-radius: 50%;
+      background: linear-gradient(180deg, #60a5fa, #2563eb);
+      border: 2px solid #e0f2fe;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.45);
     }
 
     .overlay {
       position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
-      background: rgba(10, 14, 22, 0.72); backdrop-filter: blur(5px); z-index: 20;
+      background: rgba(10, 14, 22, 0.62); backdrop-filter: blur(5px); z-index: 20; padding: 16px;
     }
     .card {
-      width: min(92vw, 390px); background: linear-gradient(180deg, #1e293b, #141c28);
-      border: 1px solid rgba(255,209,102,0.35);
-      border-radius: 16px; padding: 24px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.55);
+      width: min(92vw, 400px); background: linear-gradient(180deg, #213047, #131c2b);
+      border: 2px solid rgba(255,209,102,0.42);
+      border-radius: 20px; padding: 26px 24px; text-align: center;
+      box-shadow: 0 22px 55px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.18);
     }
-    .card h1 { font-size: 26px; margin-bottom: 6px; color: #ffd166; text-shadow: 0 2px 10px rgba(255,209,102,0.35); }
-    .card p { font-size: 13px; color: #c4d1e3; margin-bottom: 14px; line-height: 1.45; }
-    #menuStatus { font-size: 12px; margin-bottom: 12px; color: #facc15; font-weight: 600; }
+    .card h1 { font-size: 30px; margin-bottom: 6px; color: #ffd166; text-shadow: 0 3px 12px rgba(255,209,102,0.35); }
+    .card p { font-size: 13px; color: #c4d1e3; margin-bottom: 14px; line-height: 1.5; }
+    #menuStatus { font-size: 12px; margin-bottom: 12px; color: #fbbf24; font-weight: 700; }
     #menuStatus.online { color: #4ade80; }
     .card input {
-      width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.22);
-      background: #0f1622; color: #fff; font-size: 15px; margin-bottom: 12px; outline: none;
+      width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.22);
+      background: #0d1420; color: #fff; font-size: 15px; margin-bottom: 12px; outline: none;
     }
+    .card input:focus { border-color: #ffd166; }
     .btn {
-      width: 100%; padding: 12px 16px; border-radius: 10px; border: none; cursor: pointer;
-      font-size: 15px; font-weight: 700; background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff;
-      box-shadow: 0 6px 20px rgba(239,68,68,0.35);
+      width: 100%; padding: 13px 18px; border-radius: 12px; border: 2px solid #78350f; cursor: pointer;
+      font-size: 16px; font-weight: 800; letter-spacing: 0.04em;
+      background: linear-gradient(180deg, #fde047, #f59e0b 55%, #ea580c);
+      color: #fff; text-shadow: 0 2px 0 rgba(120,53,15,0.85);
+      box-shadow: 0 6px 0 #78350f, 0 12px 24px rgba(0,0,0,0.45);
+      transition: transform 0.08s ease;
     }
+    .btn:active { transform: translateY(3px); box-shadow: 0 3px 0 #78350f; }
     #deathOverlay { display: none; }
-    .controls-hint { margin-top: 12px; font-size: 12px; color: #9ab0c9; }
+    .controls-hint { margin-top: 14px; font-size: 12px; color: #9ab0c9; line-height: 1.45; }
+    @media (max-width: 640px) {
+      #sliceHint { display: none; }
+      .hp-wrap { width: 110px; }
+      #leaderboard { width: 165px; font-size: 11px; }
+    }
   </style>
 </head>
 <body>
@@ -112,16 +140,17 @@
       <div class="hud-pill">
         <span id="tierBadge">T1 · Squire</span>
         <span id="killsText">0 kills</span>
-        <span id="netBadge">Connecting...</span>
+        <span id="netBadge">Arena Preview</span>
       </div>
     </div>
 
     <div id="leaderboard">
-      <h3>Online Players</h3>
+      <h3>Leaderboard</h3>
       <div id="lbRows"></div>
     </div>
 
     <div id="evoBanner"></div>
+    <div id="sliceHint">Hold Left-Click + Move Mouse to Swing · Hold Space to Sprint · Tab: Menu</div>
 
     <div id="joyZone"><div id="joyKnob"></div></div>
     <button id="sprintBtn" type="button">
@@ -133,701 +162,1208 @@
   <div id="menuOverlay" class="overlay">
     <div class="card">
       <h1>Royal Sprint .io</h1>
-      <p>Pure online PvP arena. Evolve every 3 kills across 20 tiers. Hold left-click to swing 1:1 with your mouse.</p>
-      <div id="menuStatus">Connecting to multiplayer server...</div>
+      <p>Third-person medieval arena combat. Evolve every 3 kills across 20 detailed warrior tiers with custom armor, capes, horns, wings, and blades.</p>
+      <div id="menuStatus">Ready · Local Arena Preview</div>
       <input id="nickInput" type="text" maxlength="14" placeholder="Enter nickname..." value="Knight" />
-      <button id="playBtn" class="btn" type="button">PLAY ONLINE</button>
-      <div class="controls-hint">WASD / Arrows: Move · Hold Space/Shift: Sprint · Tab: Menu</div>
+      <button id="playBtn" class="btn" type="button">PLAY</button>
+      <div class="controls-hint">
+        WASD / Arrows: Move &amp; Turn · Hold Left-Click: 1:1 Sword Swing<br>
+        Hold Space / Shift / Q: Sprint Boost · Tab: Main Menu
+      </div>
     </div>
   </div>
 
   <div id="deathOverlay" class="overlay">
     <div class="card">
-      <h1>Dismembered!</h1>
+      <h1 style="color:#fb7185;">Dismembered!</h1>
       <p id="deathStats">You fell in the arena.</p>
       <button id="respawnBtn" class="btn" type="button">RESPAWN</button>
     </div>
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="/socket.io/socket.io.js"></script>
   <script>
-    const errorBanner = document.getElementById('errorBanner');
-    function showError(msg) {
-      errorBanner.textContent = msg;
-      errorBanner.style.display = 'block';
-    }
-    window.addEventListener('error', (e) => showError('Error: ' + (e.message || 'Unknown error')));
-    window.addEventListener('unhandledrejection', (e) => showError('Promise error: ' + e.reason));
+    (function () {
+      'use strict';
 
-    const ARENA_RADIUS = 23.0;
-    const KILLS_PER_TIER = 3;
-
-    const WARRIOR_TIERS = [
-      { name: 'Squire', color: 0x64748b, accent: 0x94a3b8, weapon: 0xdbeafe, scale: 0.78 },
-      { name: 'Footman', color: 0x475569, accent: 0x60a5fa, weapon: 0xe2e8f0, scale: 0.81 },
-      { name: 'Militia Blade', color: 0x2563eb, accent: 0x93c5fd, weapon: 0xf8fafc, scale: 0.84 },
-      { name: 'Royal Knight', color: 0x1d4ed8, accent: 0xfacc15, weapon: 0xfef08a, scale: 0.87 },
-      { name: 'Viking Raider', color: 0x0284c7, accent: 0xf59e0b, weapon: 0xcbd5e1, scale: 0.90 },
-      { name: 'Iron Berserker', color: 0x9a3412, accent: 0xfb923c, weapon: 0xfdba74, scale: 0.93 },
-      { name: 'Emerald Warden', color: 0x059669, accent: 0x6ee7b7, weapon: 0xa7f3d0, scale: 0.96 },
-      { name: 'Crimson Duelist', color: 0xdc2626, accent: 0xfca5a5, weapon: 0xfde047, scale: 0.99 },
-      { name: 'Dark Knight', color: 0x1e293b, accent: 0xa855f7, weapon: 0xc084fc, scale: 1.02 },
-      { name: 'Shadow Reaver', color: 0x3730a3, accent: 0x818cf8, weapon: 0xe0e7ff, scale: 1.05 },
-      { name: 'Golden Knight', color: 0xeab308, accent: 0xfef9c3, weapon: 0xfde047, scale: 1.08 },
-      { name: 'Sun Paladin', color: 0xf59e0b, accent: 0xfffbeb, weapon: 0xfef08a, scale: 1.11 },
-      { name: 'Frost Templar', color: 0x06b6d4, accent: 0xcffafe, weapon: 0x67e8f9, scale: 1.14 },
-      { name: 'Infernal Champion', color: 0xb91c1c, accent: 0xff6b35, weapon: 0xff9f1c, scale: 1.17 },
-      { name: 'Obsidian Lord', color: 0x18181b, accent: 0xec4899, weapon: 0xf472b6, scale: 1.20 },
-      { name: 'Astral Vanguard', color: 0x4f46e5, accent: 0x38bdf8, weapon: 0x7dd3fc, scale: 1.23 },
-      { name: 'Dragon Slayer', color: 0x991b1b, accent: 0xfacc15, weapon: 0xfef08a, scale: 1.26 },
-      { name: 'Mythic Warlord', color: 0x6d28d9, accent: 0xfde047, weapon: 0xfef08a, scale: 1.29 },
-      { name: 'Eternal Emperor', color: 0xd97706, accent: 0x38bdf8, weapon: 0xe0f2fe, scale: 1.32 },
-      { name: 'Cosmic Sovereign', color: 0x111827, accent: 0x38bdf8, weapon: 0xfef08a, scale: 1.36 }
-    ];
-
-    // Procedural Canvas Textures (Cobblestone, Grass, Castle Stone)
-    function makeCobbleTexture() {
-      const c = document.createElement('canvas');
-      c.width = 512; c.height = 512;
-      const ctx = c.getContext('2d');
-      ctx.fillStyle = '#5a5248';
-      ctx.fillRect(0, 0, 512, 512);
-      const rows = 12, cols = 8;
-      const rh = 512 / rows, cw = 512 / cols;
-      for (let r = 0; r < rows; r++) {
-        const offset = (r % 2) * (cw / 2);
-        for (let col = -1; col <= cols; col++) {
-          const x = col * cw + offset;
-          const y = r * rh;
-          const shade = 115 + Math.floor(Math.random() * 45);
-          ctx.fillStyle = `rgb(${shade + 8}, ${shade + 2}, ${shade - 8})`;
-          ctx.beginPath();
-          ctx.roundRect(x + 3, y + 3, cw - 6, rh - 6, 8);
-          ctx.fill();
-          ctx.fillStyle = 'rgba(255,255,255,0.08)';
-          ctx.fillRect(x + 6, y + 5, cw - 16, 4);
-        }
+      const errorBanner = document.getElementById('errorBanner');
+      function showError(msg) {
+        errorBanner.textContent = msg;
+        errorBanner.style.display = 'block';
       }
-      const tex = new THREE.CanvasTexture(c);
-      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-      tex.repeat.set(5, 5);
-      return tex;
-    }
+      window.addEventListener('error', (e) => showError('Error: ' + (e.message || 'Unknown error')));
+      window.addEventListener('unhandledrejection', (e) => showError('Promise error: ' + e.reason));
 
-    function makeGrassTexture() {
-      const c = document.createElement('canvas');
-      c.width = 256; c.height = 256;
-      const ctx = c.getContext('2d');
-      ctx.fillStyle = '#2d6a3e';
-      ctx.fillRect(0, 0, 256, 256);
-      for (let i = 0; i < 650; i++) {
-        ctx.fillStyle = Math.random() > 0.5 ? '#3b8c4e' : '#245432';
-        ctx.fillRect(Math.random() * 256, Math.random() * 256, 3, 7);
-      }
-      const tex = new THREE.CanvasTexture(c);
-      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-      tex.repeat.set(6, 6);
-      return tex;
-    }
+      const ARENA_RADIUS = 23.0;
+      const KILLS_PER_TIER = 3;
 
-    function makeWallTexture() {
-      const c = document.createElement('canvas');
-      c.width = 256; c.height = 256;
-      const ctx = c.getContext('2d');
-      ctx.fillStyle = '#4f4a45';
-      ctx.fillRect(0, 0, 256, 256);
-      for (let r = 0; r < 6; r++) {
-        const off = (r % 2) * 32;
-        for (let x = -32; x < 288; x += 64) {
-          const s = 128 + Math.floor(Math.random() * 32);
-          ctx.fillStyle = `rgb(${s}, ${s - 5}, ${s - 10})`;
-          ctx.fillRect(x + off + 2, r * 42 + 2, 60, 38);
-        }
-      }
-      const tex = new THREE.CanvasTexture(c);
-      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-      tex.repeat.set(14, 1);
-      return tex;
-    }
+      // 20 escalating warrior tiers
+      const WARRIOR_TIERS = [
+        { name: 'Squire',            color: 0x64748b, accent: 0x94a3b8, cape: 0x3b82f6, weapon: 0xe2e8f0, scale: 0.78, wings: false, crown: false, halo: false, spikes: false, runes: 0 },
+        { name: 'Footman',           color: 0x526071, accent: 0x60a5fa, cape: 0x2563eb, weapon: 0xf1f5f9, scale: 0.80, wings: false, crown: false, halo: false, spikes: false, runes: 0 },
+        { name: 'Militia Blade',     color: 0x2563eb, accent: 0x93c5fd, cape: 0x1d4ed8, weapon: 0xf8fafc, scale: 0.82, wings: false, crown: false, halo: false, spikes: false, runes: 0 },
+        { name: 'Royal Knight',      color: 0x1d4ed8, accent: 0xfacc15, cape: 0x1e40af, weapon: 0xfef08a, scale: 0.85, wings: false, crown: true,  halo: false, spikes: false, runes: 0 },
+        { name: 'Viking Raider',     color: 0x0284c7, accent: 0xf59e0b, cape: 0x7c2d12, weapon: 0xdbeafe, scale: 0.87, wings: false, crown: false, halo: false, spikes: true,  runes: 0 },
+        { name: 'Iron Berserker',    color: 0x9a3412, accent: 0xfb923c, cape: 0x7f1d1d, weapon: 0xfdba74, scale: 0.89, wings: false, crown: false, halo: false, spikes: true,  runes: 0 },
+        { name: 'Emerald Warden',    color: 0x059669, accent: 0x6ee7b7, cape: 0x047857, weapon: 0xa7f3d0, scale: 0.91, wings: false, crown: true,  halo: false, spikes: true,  runes: 1 },
+        { name: 'Crimson Duelist',   color: 0xdc2626, accent: 0xfca5a5, cape: 0x991b1b, weapon: 0xfde047, scale: 0.93, wings: false, crown: true,  halo: false, spikes: true,  runes: 1 },
+        { name: 'Dark Knight',       color: 0x1e293b, accent: 0xa855f7, cape: 0x3b0764, weapon: 0xc084fc, scale: 0.95, wings: false, crown: true,  halo: false, spikes: true,  runes: 2 },
+        { name: 'Shadow Reaver',     color: 0x312e81, accent: 0x818cf8, cape: 0x1e1b4b, weapon: 0xe0e7ff, scale: 0.97, wings: true,  crown: false, halo: false, spikes: true,  runes: 2 },
+        { name: 'Golden Knight',     color: 0xeab308, accent: 0xfef9c3, cape: 0xb45309, weapon: 0xfde047, scale: 1.00, wings: true,  crown: true,  halo: false, spikes: true,  runes: 2 },
+        { name: 'Sun Paladin',       color: 0xf59e0b, accent: 0xfffbeb, cape: 0xd97706, weapon: 0xfef08a, scale: 1.03, wings: true,  crown: true,  halo: true,  spikes: false, runes: 3 },
+        { name: 'Frost Templar',     color: 0x06b6d4, accent: 0xcffafe, cape: 0x0e7490, weapon: 0x67e8f9, scale: 1.06, wings: true,  crown: true,  halo: true,  spikes: true,  runes: 3 },
+        { name: 'Infernal Champion', color: 0xb91c1c, accent: 0xff6b35, cape: 0x450a0a, weapon: 0xff9f1c, scale: 1.09, wings: true,  crown: true,  halo: false, spikes: true,  runes: 3 },
+        { name: 'Obsidian Lord',     color: 0x18181b, accent: 0xec4899, cape: 0x500724, weapon: 0xf472b6, scale: 1.12, wings: true,  crown: true,  halo: true,  spikes: true,  runes: 4 },
+        { name: 'Astral Vanguard',   color: 0x4f46e5, accent: 0x38bdf8, cape: 0x1e1b4b, weapon: 0x7dd3fc, scale: 1.15, wings: true,  crown: true,  halo: true,  spikes: true,  runes: 4 },
+        { name: 'Dragon Slayer',     color: 0x991b1b, accent: 0xfacc15, cape: 0x450a0a, weapon: 0xfef08a, scale: 1.18, wings: true,  crown: true,  halo: true,  spikes: true,  runes: 5 },
+        { name: 'Mythic Warlord',    color: 0x6d28d9, accent: 0xfde047, cape: 0x2e1065, weapon: 0xfef08a, scale: 1.21, wings: true,  crown: true,  halo: true,  spikes: true,  runes: 5 },
+        { name: 'Eternal Emperor',   color: 0xd97706, accent: 0x38bdf8, cape: 0x1d4ed8, weapon: 0xe0f2fe, scale: 1.24, wings: true,  crown: true,  halo: true,  spikes: true,  runes: 6 },
+        { name: 'Cosmic Sovereign',  color: 0x0f172a, accent: 0x38bdf8, cape: 0x312e81, weapon: 0xfef08a, scale: 1.28, wings: true,  crown: true,  halo: true,  spikes: true,  runes: 6 }
+      ];
 
-    const canvas = document.getElementById('gameCanvas');
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.shadowMap.enabled = true;
-
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x87b8e8);
-    scene.fog = new THREE.Fog(0x9bc4e8, 46, 110);
-
-    const camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 0.1, 180);
-    camera.position.set(0, 11.5, 14);
-
-    // Rich daylight + warm hemisphere lighting
-    scene.add(new THREE.HemisphereLight(0xcfe8ff, 0x4b5d3f, 0.85));
-    const dirLight = new THREE.DirectionalLight(0xfff4d6, 1.25);
-    dirLight.position.set(20, 32, 16);
-    dirLight.castShadow = true;
-    dirLight.shadow.mapSize.width = 1024;
-    dirLight.shadow.mapSize.height = 1024;
-    scene.add(dirLight);
-
-    // Outer grass ground
-    const grassGround = new THREE.Mesh(
-      new THREE.CylinderGeometry(ARENA_RADIUS + 26, ARENA_RADIUS + 26, 0.6, 48),
-      new THREE.MeshStandardMaterial({ map: makeGrassTexture(), roughness: 0.95 })
-    );
-    grassGround.position.y = -0.8;
-    grassGround.receiveShadow = true;
-    scene.add(grassGround);
-
-    // Cobblestone arena floor
-    const arenaFloor = new THREE.Mesh(
-      new THREE.CylinderGeometry(ARENA_RADIUS, ARENA_RADIUS, 1.0, 36),
-      new THREE.MeshStandardMaterial({ map: makeCobbleTexture(), roughness: 0.88 })
-    );
-    arenaFloor.position.y = -0.5;
-    arenaFloor.receiveShadow = true;
-    scene.add(arenaFloor);
-
-    // Center Royal Emblem Ring
-    const centerRing = new THREE.Mesh(
-      new THREE.RingGeometry(4.2, 4.75, 48),
-      new THREE.MeshBasicMaterial({ color: 0xfacc15, side: THREE.DoubleSide, transparent: true, opacity: 0.65 })
-    );
-    centerRing.rotation.x = -Math.PI / 2;
-    centerRing.position.y = 0.02;
-    scene.add(centerRing);
-
-    // Castle walls, stone pillars, banners & flickering torches
-    const wallTex = makeWallTexture();
-    const castleWall = new THREE.Mesh(
-      new THREE.CylinderGeometry(ARENA_RADIUS + 0.6, ARENA_RADIUS + 0.9, 4.2, 36, 1, true),
-      new THREE.MeshStandardMaterial({ map: wallTex, roughness: 0.9, side: THREE.DoubleSide })
-    );
-    castleWall.position.y = 1.8;
-    scene.add(castleWall);
-
-    const wallTrim = new THREE.Mesh(
-      new THREE.TorusGeometry(ARENA_RADIUS + 0.6, 0.55, 10, 48),
-      new THREE.MeshStandardMaterial({ color: 0x9e958a, roughness: 0.75 })
-    );
-    wallTrim.rotation.x = Math.PI / 2;
-    wallTrim.position.y = 3.9;
-    scene.add(wallTrim);
-
-    const torchFlames = [];
-    const pillarMat = new THREE.MeshStandardMaterial({ color: 0x7a746c, roughness: 0.8 });
-    const bannerMat = new THREE.MeshStandardMaterial({ color: 0x1d4ed8, roughness: 0.6, side: THREE.DoubleSide });
-    const bannerTrimMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.6, roughness: 0.3 });
-
-    for (let i = 0; i < 8; i++) {
-      const a = (i / 8) * Math.PI * 2;
-      const px = Math.cos(a) * (ARENA_RADIUS + 0.45);
-      const pz = Math.sin(a) * (ARENA_RADIUS + 0.45);
-
-      const pillar = new THREE.Mesh(new THREE.BoxGeometry(1.9, 6.2, 1.9), pillarMat);
-      pillar.position.set(px, 2.8, pz);
-      pillar.lookAt(0, 2.8, 0);
-      pillar.castShadow = true;
-      scene.add(pillar);
-
-      // Royal blue banner
-      const banner = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 2.8), bannerMat);
-      banner.position.set(Math.cos(a) * (ARENA_RADIUS - 0.55), 2.9, Math.sin(a) * (ARENA_RADIUS - 0.55));
-      banner.lookAt(0, 2.9, 0);
-      scene.add(banner);
-
-      const trim = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.25), bannerTrimMat);
-      trim.position.set(Math.cos(a) * (ARENA_RADIUS - 0.54), 1.65, Math.sin(a) * (ARENA_RADIUS - 0.54));
-      trim.lookAt(0, 1.65, 0);
-      scene.add(trim);
-
-      // Torch flame
-      const flame = new THREE.Mesh(
-        new THREE.ConeGeometry(0.32, 0.85, 8),
-        new THREE.MeshBasicMaterial({ color: 0xff8c1a })
-      );
-      flame.position.set(px, 6.3, pz);
-      scene.add(flame);
-      torchFlames.push(flame);
-    }
-
-    function buildKnight(tierIdx = 0) {
-      const tier = WARRIOR_TIERS[Math.max(0, Math.min(19, tierIdx))];
-      const root = new THREE.Group();
-
-      const armorMat = new THREE.MeshStandardMaterial({ color: tier.color, metalness: 0.6, roughness: 0.3 });
-      const accentMat = new THREE.MeshStandardMaterial({ color: tier.accent, emissive: tier.accent, emissiveIntensity: 0.3 });
-      const weaponMat = new THREE.MeshStandardMaterial({ color: tier.weapon, metalness: 0.85, roughness: 0.18 });
-      const leatherMat = new THREE.MeshStandardMaterial({ color: 0x5c3a21, roughness: 0.85 });
-
-      const torso = new THREE.Mesh(new THREE.BoxGeometry(1.08, 1.38, 0.68), armorMat);
-      torso.position.y = 1.45;
-      torso.castShadow = true;
-      root.add(torso);
-
-      const tabard = new THREE.Mesh(new THREE.BoxGeometry(0.62, 1.05, 0.72), accentMat);
-      tabard.position.y = 1.28;
-      root.add(tabard);
-
-      const head = new THREE.Mesh(new THREE.BoxGeometry(0.74, 0.74, 0.74), armorMat);
-      head.position.y = 2.55;
-      head.castShadow = true;
-      root.add(head);
-
-      const visor = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.14, 0.08), new THREE.MeshBasicMaterial({ color: 0x0b0f17 }));
-      visor.position.set(0, 2.58, 0.36);
-      root.add(visor);
-
-      const hornL = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.72, 6), accentMat);
-      hornL.position.set(-0.44, 2.98, 0);
-      hornL.rotation.z = 0.45;
-      root.add(hornL);
-
-      const hornR = hornL.clone();
-      hornR.position.x = 0.44;
-      hornR.rotation.z = -0.45;
-      root.add(hornR);
-
-      const cape = new THREE.Mesh(new THREE.BoxGeometry(0.95, 1.45, 0.1), accentMat);
-      cape.position.set(0, 1.35, -0.42);
-      cape.rotation.x = 0.18;
-      root.add(cape);
-
-      const legL = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.85, 0.42), leatherMat);
-      legL.position.set(-0.28, 0.45, 0);
-      root.add(legL);
-
-      const legR = legL.clone();
-      legR.position.x = 0.28;
-      root.add(legR);
-
-      const armPivot = new THREE.Group();
-      armPivot.position.set(0.74, 1.95, 0);
-      root.add(armPivot);
-
-      const arm = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.9, 0.32), armorMat);
-      arm.position.set(0, -0.25, 0.25);
-      arm.rotation.x = Math.PI / 3;
-      armPivot.add(arm);
-
-      const guard = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.14, 0.16), bannerTrimMat);
-      guard.position.set(0, -0.35, 0.65);
-      armPivot.add(guard);
-
-      const bladeLen = 1.9 + tierIdx * 0.085;
-      const blade = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.08, bladeLen), weaponMat);
-      blade.position.set(0, -0.35, 0.68 + bladeLen * 0.5);
-      armPivot.add(blade);
-
-      if (tierIdx >= 6) {
-        const aura = new THREE.Mesh(
-          new THREE.RingGeometry(1.18, 1.42, 32),
-          new THREE.MeshBasicMaterial({ color: tier.accent, side: THREE.DoubleSide, transparent: true, opacity: 0.6 })
-        );
-        aura.rotation.x = -Math.PI / 2;
-        aura.position.y = 0.06;
-        root.add(aura);
-      }
-
-      root.scale.setScalar(tier.scale);
-      return { root, armPivot, blade, parts: [torso, head, hornL, hornR, legL, legR, blade] };
-    }
-
-    const debris = [];
-    function spawnDismember(pos, tierIdx = 0) {
-      const temp = buildKnight(tierIdx);
-      temp.parts.forEach((p) => {
-        const mesh = p.clone();
-        const wp = new THREE.Vector3();
-        p.getWorldPosition(wp);
-        mesh.position.copy(wp.add(pos));
-        mesh.rotation.set(Math.random() * 4, Math.random() * 4, Math.random() * 4);
-        scene.add(mesh);
-        debris.push({
-          mesh,
-          vel: new THREE.Vector3((Math.random() - 0.5) * 14, 5 + Math.random() * 9, (Math.random() - 0.5) * 14),
-          rotVel: new THREE.Vector3((Math.random() - 0.5) * 12, (Math.random() - 0.5) * 12, (Math.random() - 0.5) * 12),
-          life: 2.6
-        });
-      });
-    }
-
-    let gameActive = false;
-    let playerName = 'Knight';
-    let playerKills = 0;
-    let playerTier = 0;
-    let playerHP = 100;
-    let stamina = 100;
-    let exhausted = false;
-    let swordMouseDown = false;
-    let lastMouseX = 0, lastMouseY = 0;
-    let swordYaw = 0, swordPitch = 0, swordSpeed = 0;
-    let lastHitTime = 0;
-
-    let playerKnight = buildKnight(0);
-    playerKnight.root.position.set(0, 0, 0);
-    scene.add(playerKnight.root);
-
-    const remoteKnights = new Map();
-    let remoteLeaderboard = [];
-    let socket = null;
-    let netConnected = false;
-
-    const netBadge = document.getElementById('netBadge');
-    const menuStatus = document.getElementById('menuStatus');
-
-    function setNetStatus(connected, text) {
-      netConnected = connected;
-      netBadge.textContent = text;
-      netBadge.className = connected ? 'online' : 'offline';
-      menuStatus.textContent = text;
-      menuStatus.className = connected ? 'online' : '';
-    }
-
-    if (typeof io !== 'function') {
-      setNetStatus(false, 'Server not reachable (open via Render URL)');
-      showError('Socket.io did not load. Make sure you are opening your live Render URL.');
-    } else {
-      socket = io({
-        transports: ['websocket', 'polling'],
-        reconnection: true,
-        reconnectionAttempts: Infinity,
-        timeout: 20000
-      });
-
-      socket.on('connect', () => {
-        setNetStatus(true, 'Online · Connected');
-        if (gameActive) socket.emit('join', playerName);
-      });
-
-      socket.on('connect_error', () => setNetStatus(false, 'Waking up server... retrying'));
-      socket.on('disconnect', () => setNetStatus(false, 'Disconnected · Reconnecting...'));
-
-      socket.on('joined', (data) => {
-        if (data?.player) {
-          playerKnight.root.position.set(data.player.x || 0, 0, data.player.z || 0);
-          playerHP = data.player.hp ?? 100;
-          playerKills = data.player.kills ?? 0;
-          rebuildPlayerTier(data.player.tier ?? 0, false);
-        }
-      });
-
-      socket.on('respawned', (p) => {
-        if (p) {
-          playerKnight.root.position.set(p.x || 0, 0, p.z || 0);
-          playerHP = p.hp ?? 100;
-          playerKills = p.kills ?? 0;
-          playerKnight.root.visible = true;
-          rebuildPlayerTier(p.tier ?? 0, false);
-        }
-      });
-
-      socket.on('leaderboard', (list) => {
-        remoteLeaderboard = Array.isArray(list) ? list : [];
-        renderLeaderboard();
-      });
-
-      socket.on('dismember', (ev) => {
-        if (ev.targetId === socket.id) {
-          spawnDismember(playerKnight.root.position, playerTier);
-          if (ev.lethal) onPlayerDeath();
-        } else {
-          const rk = remoteKnights.get(ev.targetId);
-          if (rk) spawnDismember(rk.root.position, rk.tier || 0);
-        }
-      });
-
-      socket.on('kill', (ev) => {
-        if (ev.killerId === socket.id) {
-          playerKills = ev.killerKills ?? playerKills + 1;
-          if (ev.killerTier > playerTier) rebuildPlayerTier(ev.killerTier, true);
-        }
-      });
-
-      socket.on('playerLeft', (id) => {
-        const entry = remoteKnights.get(id);
-        if (entry) {
-          scene.remove(entry.root);
-          remoteKnights.delete(id);
-        }
-      });
-
-      socket.on('snapshot', (list) => {
-        if (!Array.isArray(list)) return;
-        const seen = new Set();
-        list.forEach((p) => {
-          if (p.id === socket.id) {
-            playerHP = p.hp ?? playerHP;
-            return;
-          }
-          seen.add(p.id);
-          let entry = remoteKnights.get(p.id);
-          if (!entry || entry.tier !== p.tier) {
-            if (entry) scene.remove(entry.root);
-            const built = buildKnight(p.tier || 0);
-            entry = {
-              id: p.id,
-              root: built.root,
-              armPivot: built.armPivot,
-              tier: p.tier || 0,
-              alive: p.alive !== false,
-              targetPos: new THREE.Vector3(p.x || 0, 0, p.z || 0)
-            };
-            scene.add(entry.root);
-            remoteKnights.set(p.id, entry);
-          }
-          entry.alive = p.alive !== false;
-          entry.root.visible = entry.alive;
-          entry.targetPos.set(p.x || 0, 0, p.z || 0);
-          entry.root.rotation.y = p.rotY || 0;
-          entry.armPivot.rotation.set(p.swordPitch || 0, p.swordYaw || 0, 0);
-        });
-        for (const [id, entry] of remoteKnights.entries()) {
-          if (!seen.has(id)) {
-            scene.remove(entry.root);
-            remoteKnights.delete(id);
+      // --- Procedural Canvas Textures ---
+      function makeCobbleTexture() {
+        const c = document.createElement('canvas');
+        c.width = 512; c.height = 512;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#5a5248';
+        ctx.fillRect(0, 0, 512, 512);
+        const rows = 12, cols = 8;
+        const rh = 512 / rows, cw = 512 / cols;
+        for (let r = 0; r < rows; r++) {
+          const offset = (r % 2) * (cw / 2);
+          for (let col = -1; col <= cols; col++) {
+            const x = col * cw + offset;
+            const y = r * rh;
+            const shade = 122 + ((r * 37 + col * 19 + 400) % 42);
+            ctx.fillStyle = `rgb(${shade + 8}, ${shade + 2}, ${shade - 8})`;
+            ctx.fillRect(x + 3, y + 3, cw - 6, rh - 6);
+            ctx.fillStyle = 'rgba(255,250,235,0.14)';
+            ctx.fillRect(x + 4, y + 4, cw - 10, 4);
+            ctx.fillStyle = 'rgba(20,16,12,0.18)';
+            ctx.fillRect(x + 4, y + rh - 8, cw - 10, 4);
           }
         }
-      });
-    }
-
-    const keys = new Set();
-    let sprintHeld = false;
-    let joyVec = { x: 0, y: 0 };
-
-    window.addEventListener('keydown', (e) => {
-      if (e.code === 'Tab') { e.preventDefault(); returnToMenu(); return; }
-      keys.add(e.code);
-      if (e.code === 'Space' || e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'KeyQ') sprintHeld = true;
-    });
-    window.addEventListener('keyup', (e) => {
-      keys.delete(e.code);
-      if (e.code === 'Space' || e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'KeyQ') sprintHeld = false;
-    });
-    window.addEventListener('blur', () => {
-      keys.clear(); sprintHeld = false; swordMouseDown = false; document.body.style.cursor = 'default';
-    });
-
-    canvas.addEventListener('mousedown', (e) => {
-      if (!gameActive || e.button !== 0) return;
-      swordMouseDown = true;
-      lastMouseX = e.clientX;
-      lastMouseY = e.clientY;
-      document.body.style.cursor = 'none';
-    });
-    window.addEventListener('mouseup', () => { swordMouseDown = false; document.body.style.cursor = 'default'; });
-    window.addEventListener('mousemove', (e) => {
-      if (!gameActive || !swordMouseDown) return;
-      const dx = e.clientX - lastMouseX;
-      const dy = e.clientY - lastMouseY;
-      lastMouseX = e.clientX;
-      lastMouseY = e.clientY;
-      swordYaw = Math.max(-1.6, Math.min(1.6, swordYaw - dx * 0.015));
-      swordPitch = Math.max(-1.2, Math.min(1.2, swordPitch + dy * 0.015));
-      swordSpeed = Math.min(25, Math.hypot(dx, dy) * 0.4);
-    });
-
-    const joyZone = document.getElementById('joyZone');
-    const joyKnob = document.getElementById('joyKnob');
-    let joyPointerId = null;
-    joyZone.addEventListener('pointerdown', (e) => { joyPointerId = e.pointerId; joyZone.setPointerCapture(e.pointerId); updateJoy(e); });
-    joyZone.addEventListener('pointermove', (e) => { if (e.pointerId === joyPointerId) updateJoy(e); });
-    joyZone.addEventListener('pointerup', (e) => {
-      if (e.pointerId === joyPointerId) { joyPointerId = null; joyVec = { x: 0, y: 0 }; joyKnob.style.transform = 'translate(0px, 0px)'; }
-    });
-    function updateJoy(e) {
-      const r = joyZone.getBoundingClientRect();
-      let dx = e.clientX - (r.left + r.width / 2);
-      let dy = e.clientY - (r.top + r.height / 2);
-      const dist = Math.hypot(dx, dy);
-      if (dist > 38) { dx = (dx / dist) * 38; dy = (dy / dist) * 38; }
-      joyVec = { x: dx / 38, y: dy / 38 };
-      joyKnob.style.transform = `translate(${dx}px, ${dy}px)`;
-    }
-
-    document.getElementById('sprintBtn').addEventListener('pointerdown', () => { sprintHeld = true; });
-    window.addEventListener('pointerup', () => { sprintHeld = false; });
-
-    function rebuildPlayerTier(tierIdx, announce = false) {
-      const pos = playerKnight.root.position.clone();
-      const rotY = playerKnight.root.rotation.y;
-      scene.remove(playerKnight.root);
-      playerTier = Math.max(0, Math.min(19, tierIdx));
-      playerKnight = buildKnight(playerTier);
-      playerKnight.root.position.copy(pos);
-      playerKnight.root.rotation.y = rotY;
-      scene.add(playerKnight.root);
-      const t = WARRIOR_TIERS[playerTier];
-      document.getElementById('tierBadge').textContent = `T${playerTier + 1} · ${t.name}`;
-      if (announce) {
-        const banner = document.getElementById('evoBanner');
-        banner.textContent = `Evolved: Tier ${playerTier + 1} — ${t.name}!`;
-        banner.style.display = 'block';
-        clearTimeout(banner._t);
-        banner._t = setTimeout(() => { banner.style.display = 'none'; }, 2200);
+        const tex = new THREE.CanvasTexture(c);
+        tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(5, 5);
+        return tex;
       }
-    }
 
-    function renderLeaderboard() {
-      const el = document.getElementById('lbRows');
-      if (!remoteLeaderboard.length) {
-        el.innerHTML = `<div class="lb-row"><span>Waiting for players...</span></div>`;
+      function makeGrassTexture() {
+        const c = document.createElement('canvas');
+        c.width = 256; c.height = 256;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#2d6a3e';
+        ctx.fillRect(0, 0, 256, 256);
+        for (let i = 0; i < 700; i++) {
+          ctx.fillStyle = (i % 2 === 0) ? '#3b8c4e' : '#245432';
+          ctx.fillRect(Math.random() * 256, Math.random() * 256, 3, 7);
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(7, 7);
+        return tex;
+      }
+
+      function makeWallTexture() {
+        const c = document.createElement('canvas');
+        c.width = 256; c.height = 256;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#4f4a45';
+        ctx.fillRect(0, 0, 256, 256);
+        for (let r = 0; r < 6; r++) {
+          const off = (r % 2) * 32;
+          for (let x = -32; x < 288; x += 64) {
+            const s = 128 + ((r * 23 + x) % 30 + 30) % 30;
+            ctx.fillStyle = `rgb(${s}, ${s - 5}, ${s - 10})`;
+            ctx.fillRect(x + off + 2, r * 42 + 2, 60, 38);
+          }
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(14, 1);
+        return tex;
+      }
+
+      // --- Three.js Scene ---
+      if (typeof THREE === 'undefined') {
+        showError('Three.js failed to load.');
         return;
       }
-      el.innerHTML = remoteLeaderboard.map((r, i) =>
-        `<div class="lb-row ${socket && r.id === socket.id ? 'me' : ''}"><span>#${i + 1} ${r.name}</span><span>${r.kills}k · T${(r.tier || 0) + 1}</span></div>`
-      ).join('');
-    }
 
-    function startGame() {
-      playerName = (document.getElementById('nickInput').value || 'Knight').trim().slice(0, 14) || 'Knight';
-      playerKills = 0; playerHP = 100; stamina = 100; exhausted = false;
-      playerKnight.root.visible = true;
-      playerKnight.root.position.set(0, 0, 0);
-      rebuildPlayerTier(0, false);
-      document.getElementById('menuOverlay').style.display = 'none';
-      document.getElementById('deathOverlay').style.display = 'none';
-      document.getElementById('hud').style.display = 'block';
-      gameActive = true;
-      if (socket && netConnected) socket.emit('join', playerName);
-      renderLeaderboard();
-    }
+      const canvas = document.getElementById('gameCanvas');
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
-    function returnToMenu() {
-      gameActive = false; swordMouseDown = false; sprintHeld = false;
-      document.body.style.cursor = 'default';
-      document.getElementById('hud').style.display = 'none';
-      document.getElementById('deathOverlay').style.display = 'none';
-      document.getElementById('menuOverlay').style.display = 'flex';
-    }
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x87b8e8);
+      scene.fog = new THREE.Fog(0x9bc4e8, 42, 115);
 
-    function onPlayerDeath() {
-      gameActive = false; swordMouseDown = false; document.body.style.cursor = 'default';
-      playerKnight.root.visible = false;
-      document.getElementById('deathStats').textContent =
-        `Reached Tier ${playerTier + 1} (${WARRIOR_TIERS[playerTier].name}) with ${playerKills} kills.`;
-      document.getElementById('deathOverlay').style.display = 'flex';
-    }
+      const camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.1, 180);
+      camera.position.set(0, 5.2, -9.5);
 
-    document.getElementById('playBtn').addEventListener('click', startGame);
-    document.getElementById('respawnBtn').addEventListener('click', () => {
-      if (socket && netConnected) socket.emit('respawn');
-      playerHP = 100; playerKills = 0; playerKnight.root.visible = true;
-      document.getElementById('deathOverlay').style.display = 'none';
-      document.getElementById('hud').style.display = 'block';
-      gameActive = true;
-    });
+      scene.add(new THREE.HemisphereLight(0xd9efff, 0x4b5d3f, 0.88));
+      const dirLight = new THREE.DirectionalLight(0xfff4d6, 1.25);
+      dirLight.position.set(20, 32, 16);
+      dirLight.castShadow = true;
+      dirLight.shadow.mapSize.set(1024, 1024);
+      const sd = 26;
+      dirLight.shadow.camera.left = -sd;
+      dirLight.shadow.camera.right = sd;
+      dirLight.shadow.camera.top = sd;
+      dirLight.shadow.camera.bottom = -sd;
+      dirLight.shadow.bias = -0.0005;
+      scene.add(dirLight);
 
-    let prevTime = performance.now();
-    let lastEmit = 0;
+      const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.35);
+      rimLight.position.set(-16, 12, -18);
+      scene.add(rimLight);
 
-    function animate(now) {
-      requestAnimationFrame(animate);
-      const dt = Math.min(0.05, (now - prevTime) / 1000);
-      prevTime = now;
+      // --- Textured Medieval Arena ---
+      const grassGround = new THREE.Mesh(
+        new THREE.CylinderGeometry(ARENA_RADIUS + 28, ARENA_RADIUS + 28, 0.6, 48),
+        new THREE.MeshStandardMaterial({ map: makeGrassTexture(), roughness: 0.95 })
+      );
+      grassGround.position.y = -0.8;
+      grassGround.receiveShadow = true;
+      scene.add(grassGround);
 
-      // Flickering torch flames
-      for (let i = 0; i < torchFlames.length; i++) {
-        torchFlames[i].scale.y = 0.85 + Math.sin(now * 0.014 + i * 1.9) * 0.22;
+      const arenaFloor = new THREE.Mesh(
+        new THREE.CylinderGeometry(ARENA_RADIUS, ARENA_RADIUS, 1.0, 40),
+        new THREE.MeshStandardMaterial({ map: makeCobbleTexture(), roughness: 0.86, metalness: 0.05 })
+      );
+      arenaFloor.position.y = -0.5;
+      arenaFloor.receiveShadow = true;
+      scene.add(arenaFloor);
+
+      // Center Gold Emblem Ring
+      const centerRing = new THREE.Mesh(
+        new THREE.RingGeometry(4.2, 4.75, 48),
+        new THREE.MeshBasicMaterial({ color: 0xfacc15, side: THREE.DoubleSide, transparent: true, opacity: 0.68 })
+      );
+      centerRing.rotation.x = -Math.PI / 2;
+      centerRing.position.y = 0.02;
+      scene.add(centerRing);
+
+      // Castle walls, pillars, royal blue banners & flickering torches
+      const castleWall = new THREE.Mesh(
+        new THREE.CylinderGeometry(ARENA_RADIUS + 0.6, ARENA_RADIUS + 0.9, 4.2, 40, 1, true),
+        new THREE.MeshStandardMaterial({ map: makeWallTexture(), roughness: 0.9, side: THREE.DoubleSide })
+      );
+      castleWall.position.y = 1.8;
+      scene.add(castleWall);
+
+      const wallTrim = new THREE.Mesh(
+        new THREE.TorusGeometry(ARENA_RADIUS + 0.6, 0.55, 10, 48),
+        new THREE.MeshStandardMaterial({ color: 0x9e958a, roughness: 0.72 })
+      );
+      wallTrim.rotation.x = Math.PI / 2;
+      wallTrim.position.y = 3.9;
+      scene.add(wallTrim);
+
+      const torchFlames = [];
+      const pillarMat = new THREE.MeshStandardMaterial({ color: 0x7a746c, roughness: 0.8 });
+      const bannerMat = new THREE.MeshStandardMaterial({ color: 0x1d4ed8, roughness: 0.55, side: THREE.DoubleSide });
+      const bannerTrimMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.7, roughness: 0.25 });
+
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2;
+        const px = Math.cos(a) * (ARENA_RADIUS + 0.45);
+        const pz = Math.sin(a) * (ARENA_RADIUS + 0.45);
+
+        const pillar = new THREE.Mesh(new THREE.BoxGeometry(1.9, 6.2, 1.9), pillarMat);
+        pillar.position.set(px, 2.8, pz);
+        pillar.lookAt(0, 2.8, 0);
+        pillar.castShadow = true;
+        scene.add(pillar);
+
+        const cap = new THREE.Mesh(new THREE.BoxGeometry(2.35, 0.45, 2.35), pillarMat);
+        cap.position.set(px, 6.0, pz);
+        cap.lookAt(0, 6.0, 0);
+        scene.add(cap);
+
+        const banner = new THREE.Mesh(new THREE.PlaneGeometry(1.25, 2.85), bannerMat);
+        banner.position.set(Math.cos(a) * (ARENA_RADIUS - 0.55), 2.9, Math.sin(a) * (ARENA_RADIUS - 0.55));
+        banner.lookAt(0, 2.9, 0);
+        scene.add(banner);
+
+        const trim = new THREE.Mesh(new THREE.PlaneGeometry(1.25, 0.26), bannerTrimMat);
+        trim.position.set(Math.cos(a) * (ARENA_RADIUS - 0.54), 1.62, Math.sin(a) * (ARENA_RADIUS - 0.54));
+        trim.lookAt(0, 1.62, 0);
+        scene.add(trim);
+
+        const flame = new THREE.Mesh(
+          new THREE.ConeGeometry(0.32, 0.88, 8),
+          new THREE.MeshBasicMaterial({ color: 0xff8c1a })
+        );
+        flame.position.set(px, 6.55, pz);
+        scene.add(flame);
+        torchFlames.push(flame);
       }
 
-      for (let i = debris.length - 1; i >= 0; i--) {
-        const d = debris[i];
-        d.life -= dt;
-        d.vel.y -= 24 * dt;
-        d.mesh.position.addScaledVector(d.vel, dt);
-        d.mesh.rotation.x += d.rotVel.x * dt;
-        d.mesh.rotation.y += d.rotVel.y * dt;
-        if (d.mesh.position.y < 0.35) {
-          d.mesh.position.y = 0.35; d.vel.y *= -0.35; d.vel.x *= 0.7; d.vel.z *= 0.7;
+      // --- Highly Detailed Layered Knight Model (Front = local +Z) ---
+      function buildKnightModel(tierIdx = 0) {
+        const idx = Math.max(0, Math.min(19, tierIdx));
+        const tier = WARRIOR_TIERS[idx];
+        const root = new THREE.Group();
+        const body = new THREE.Group();
+        root.add(body);
+
+        const armorMat = new THREE.MeshStandardMaterial({ color: tier.color, metalness: 0.68, roughness: 0.26 });
+        const darkSteelMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.62, roughness: 0.42 });
+        const accentMat = new THREE.MeshStandardMaterial({
+          color: tier.accent, metalness: 0.65, roughness: 0.24,
+          emissive: tier.accent, emissiveIntensity: idx >= 8 ? 0.38 : 0.16
+        });
+        const capeMat = new THREE.MeshStandardMaterial({
+          color: tier.cape, roughness: 0.72, side: THREE.DoubleSide
+        });
+        const leatherMat = new THREE.MeshStandardMaterial({ color: 0x5c361c, roughness: 0.82 });
+        const goldMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.82, roughness: 0.22 });
+        const hornMat = new THREE.MeshStandardMaterial({ color: 0xf3e5c2, roughness: 0.45 });
+        const weaponMat = new THREE.MeshStandardMaterial({
+          color: tier.weapon, metalness: 0.88, roughness: 0.16,
+          emissive: idx >= 10 ? tier.accent : 0x000000,
+          emissiveIntensity: idx >= 10 ? 0.22 : 0
+        });
+        const chainMat = new THREE.MeshStandardMaterial({ color: 0x64748b, metalness: 0.75, roughness: 0.55 });
+
+        // --- Legs (Left & Right) with Knee Guards, Greaves & Boots ---
+        function makeLeg(side) {
+          const leg = new THREE.Group();
+          leg.position.set(side * 0.30, 0.92, 0);
+
+          const thigh = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.15, 0.42, 10), darkSteelMat);
+          thigh.position.y = -0.18;
+          thigh.castShadow = true;
+          leg.add(thigh);
+
+          const knee = new THREE.Mesh(new THREE.SphereGeometry(0.145, 10, 8), accentMat);
+          knee.position.set(0, -0.38, 0.12);
+          leg.add(knee);
+
+          const greave = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.20, 0.40, 10), armorMat);
+          greave.position.y = -0.58;
+          greave.castShadow = true;
+          leg.add(greave);
+
+          const boot = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.20, 0.46), darkSteelMat);
+          boot.position.set(0, -0.82, 0.08);
+          boot.castShadow = true;
+          leg.add(boot);
+
+          const bootToe = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.11, 0.16), goldMat);
+          bootToe.position.set(0, -0.86, 0.28);
+          leg.add(bootToe);
+
+          return leg;
         }
-        if (d.life <= 0) { scene.remove(d.mesh); debris.splice(i, 1); }
-      }
+        const leftLeg = makeLeg(-1);
+        const rightLeg = makeLeg(1);
+        body.add(leftLeg, rightLeg);
 
-      for (const entry of remoteKnights.values()) {
-        entry.root.position.lerp(entry.targetPos, Math.min(1, dt * 14));
-      }
+        // --- Layered Torso / Cuirass / Chainmail Skirt / Belt ---
+        const torsoGroup = new THREE.Group();
+        body.add(torsoGroup);
 
-      if (gameActive) {
-        let mx = joyVec.x, mz = joyVec.y;
-        if (keys.has('KeyA') || keys.has('ArrowLeft')) mx -= 1;
-        if (keys.has('KeyD') || keys.has('ArrowRight')) mx += 1;
-        if (keys.has('KeyW') || keys.has('ArrowUp')) mz -= 1;
-        if (keys.has('KeyS') || keys.has('ArrowDown')) mz += 1;
-        const len = Math.hypot(mx, mz);
-        if (len > 1) { mx /= len; mz /= len; }
+        // Chainmail waist & tasset flaps
+        const mailSkirt = new THREE.Mesh(new THREE.CylinderGeometry(0.50, 0.56, 0.34, 14), chainMat);
+        mailSkirt.position.y = 0.96;
+        torsoGroup.add(mailSkirt);
 
-        const canSprint = sprintHeld && !exhausted && stamina > 2 && len > 0.05;
-        if (canSprint) {
-          stamina = Math.max(0, stamina - 42 * dt);
-          if (stamina <= 0) exhausted = true;
-        } else {
-          stamina = Math.min(100, stamina + 30 * dt);
-          if (exhausted && stamina >= 25) exhausted = false;
-        }
+        [-0.32, 0, 0.32].forEach((ox) => {
+          const flap = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.34, 0.08), armorMat);
+          flap.position.set(ox, 0.94, 0.48);
+          flap.rotation.x = -0.14;
+          torsoGroup.add(flap);
 
-        const speed = canSprint ? 15.5 : 7.6;
-        playerKnight.root.position.x += mx * speed * dt;
-        playerKnight.root.position.z += mz * speed * dt;
+          const bFlap = flap.clone();
+          bFlap.position.z = -0.46;
+          bFlap.rotation.x = 0.14;
+          torsoGroup.add(bFlap);
+        });
 
-        const distFromCenter = Math.hypot(playerKnight.root.position.x, playerKnight.root.position.z);
-        const maxR = ARENA_RADIUS - 1.0;
-        if (distFromCenter > maxR) {
-          playerKnight.root.position.x = (playerKnight.root.position.x / distFromCenter) * maxR;
-          playerKnight.root.position.z = (playerKnight.root.position.z / distFromCenter) * maxR;
-        }
+        // Main cuirass chest plate
+        const chest = new THREE.Mesh(new THREE.CylinderGeometry(0.52, 0.48, 0.88, 12), armorMat);
+        chest.scale.set(1.08, 1.0, 0.78);
+        chest.position.y = 1.48;
+        chest.castShadow = true;
+        torsoGroup.add(chest);
 
-        if (len > 0.05) playerKnight.root.rotation.y = Math.atan2(mx, mz);
+        // Beveled front breastplate ridge & gold emblem
+        const plateFront = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.68, 0.16), armorMat);
+        plateFront.position.set(0, 1.54, 0.36);
+        torsoGroup.add(plateFront);
 
-        swordSpeed = Math.max(0, swordSpeed - 35 * dt);
-        playerKnight.armPivot.rotation.set(swordPitch, swordYaw, 0);
+        const emblemV = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.46, 0.06), goldMat);
+        emblemV.position.set(0, 1.54, 0.45);
+        torsoGroup.add(emblemV);
 
-        if (netConnected && socket && swordMouseDown && swordSpeed > 5 && now - lastHitTime > 260) {
-          for (const [id, entry] of remoteKnights.entries()) {
-            if (!entry.alive) continue;
-            if (playerKnight.root.position.distanceTo(entry.root.position) < 3.6 + playerTier * 0.08) {
-              lastHitTime = now;
-              socket.emit('hit', { targetId: id, damage: 50, part: 'torso', hitDir: { x: 0, y: 1, z: 0 } });
-              break;
-            }
+        const emblemH = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.10, 0.06), goldMat);
+        emblemH.position.set(0, 1.62, 0.45);
+        torsoGroup.add(emblemH);
+
+        // Backplate spine detail
+        const backPlate = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.62, 0.14), darkSteelMat);
+        backPlate.position.set(0, 1.54, -0.36);
+        torsoGroup.add(backPlate);
+
+        // Upper gorget / collar
+        const gorget = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.46, 0.22, 12), accentMat);
+        gorget.position.y = 1.94;
+        torsoGroup.add(gorget);
+
+        // Leather waist belt + gold buckle
+        const belt = new THREE.Mesh(new THREE.CylinderGeometry(0.50, 0.51, 0.18, 14), leatherMat);
+        belt.scale.set(1.08, 1.0, 0.80);
+        belt.position.y = 1.08;
+        torsoGroup.add(belt);
+
+        const buckle = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.22, 0.10), goldMat);
+        buckle.position.set(0, 1.08, 0.42);
+        torsoGroup.add(buckle);
+
+        // Diagonal leather shoulder strap (visible from behind!)
+        const strap = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.08, 0.08), leatherMat);
+        strap.position.set(0, 1.50, -0.44);
+        strap.rotation.z = -0.62;
+        torsoGroup.add(strap);
+
+        // Flowing layered cape with gold trim
+        const cape = new THREE.Group();
+        cape.position.set(0, 1.92, -0.38);
+        const capeBody = new THREE.Mesh(new THREE.BoxGeometry(0.96, 1.38, 0.07), capeMat);
+        capeBody.position.y = -0.66;
+        capeBody.rotation.x = -0.18;
+        capeBody.castShadow = true;
+        cape.add(capeBody);
+
+        const capeTrim = new THREE.Mesh(new THREE.BoxGeometry(0.98, 0.14, 0.09), goldMat);
+        capeTrim.position.set(0, -1.28, -0.12);
+        capeTrim.rotation.x = -0.18;
+        cape.add(capeTrim);
+
+        // Cape shoulder clasps
+        [-0.36, 0.36].forEach(ox => {
+          const clasp = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 8), goldMat);
+          clasp.position.set(ox, 0.0, 0.04);
+          cape.add(clasp);
+        });
+        torsoGroup.add(cape);
+
+        // --- Detailed Helmeted Head, Crest Plume & Multi-Segment Curved Horns ---
+        const headGroup = new THREE.Group();
+        headGroup.position.set(0, 2.34, 0);
+        body.add(headGroup);
+
+        const helm = new THREE.Mesh(new THREE.SphereGeometry(0.39, 16, 14), armorMat);
+        helm.scale.set(0.98, 1.04, 1.08);
+        helm.castShadow = true;
+        headGroup.add(helm);
+
+        const faceplate = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.24, 0.42, 8), darkSteelMat);
+        faceplate.position.set(0, -0.05, 0.22);
+        headGroup.add(faceplate);
+
+        // Arched visor slit
+        const visor = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.09, 0.14), new THREE.MeshBasicMaterial({ color: 0x090d16 }));
+        visor.position.set(0, 0.04, 0.36);
+        headGroup.add(visor);
+
+        // Visor brow trim
+        const brow = new THREE.Mesh(new THREE.BoxGeometry(0.50, 0.06, 0.16), goldMat);
+        brow.position.set(0, 0.10, 0.37);
+        headGroup.add(brow);
+
+        // Raised crest ridge + flowing plume
+        const crest = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.24, 0.78), accentMat);
+        crest.position.set(0, 0.34, -0.04);
+        headGroup.add(crest);
+
+        const plume = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.32, 0.56), capeMat);
+        plume.position.set(0, 0.42, -0.34);
+        plume.rotation.x = 0.45;
+        headGroup.add(plume);
+
+        // Multi-segment curved horns
+        [-1, 1].forEach((dir) => {
+          const hBase = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.38, 10), hornMat);
+          hBase.position.set(dir * 0.40, 0.20, 0.02);
+          hBase.rotation.z = dir * -0.95;
+          hBase.castShadow = true;
+          headGroup.add(hBase);
+
+          const hMid = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.30, 8), hornMat);
+          hMid.position.set(dir * 0.58, 0.38, 0.04);
+          hMid.rotation.z = dir * -0.45;
+          headGroup.add(hMid);
+
+          const hTip = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.22, 8), idx >= 8 ? accentMat : hornMat);
+          hTip.position.set(dir * 0.65, 0.58, 0.06);
+          hTip.rotation.z = dir * -0.10;
+          headGroup.add(hTip);
+        });
+
+        // Tier Accessory: Crown
+        if (tier.crown) {
+          const crownRing = new THREE.Mesh(new THREE.CylinderGeometry(0.29, 0.27, 0.14, 12, 1, true), goldMat);
+          crownRing.position.set(0, 0.42, 0);
+          headGroup.add(crownRing);
+          for (let c = 0; c < 6; c++) {
+            const ang = (c / 6) * Math.PI * 2;
+            const spike = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.18, 4), goldMat);
+            spike.position.set(Math.cos(ang) * 0.27, 0.54, Math.sin(ang) * 0.27);
+            headGroup.add(spike);
           }
         }
 
-        if (netConnected && socket && now - lastEmit > 50) {
-          lastEmit = now;
-          socket.emit('state', {
-            x: playerKnight.root.position.x,
-            z: playerKnight.root.position.z,
-            rotY: playerKnight.root.rotation.y,
-            isSprinting: canSprint,
-            isSwinging: swordMouseDown && swordSpeed > 5,
-            swordPitch, swordYaw, swordSpeed
-          });
+        // Tier Accessory: Halo
+        if (tier.halo) {
+          const halo = new THREE.Mesh(
+            new THREE.TorusGeometry(0.46, 0.045, 8, 28),
+            new THREE.MeshBasicMaterial({ color: tier.accent })
+          );
+          halo.rotation.x = Math.PI / 2;
+          halo.position.set(0, 0.72, -0.05);
+          headGroup.add(halo);
         }
 
-        document.getElementById('hpFill').style.width = playerHP + '%';
-        document.getElementById('hpText').textContent = Math.ceil(playerHP);
-        document.getElementById('killsText').textContent = playerKills + ' kills';
-        document.getElementById('sprintFill').style.transform = `scaleX(${stamina / 100})`;
-        document.getElementById('sprintLabel').textContent = exhausted ? 'TIRED' : 'SPRINT';
+        // --- Left Arm: Layered Pauldron + Bracer + Gauntlet ---
+        const leftArm = new THREE.Group();
+        leftArm.position.set(-0.68, 1.84, 0);
+        body.add(leftArm);
+
+        const lPauldron = new THREE.Mesh(new THREE.SphereGeometry(0.29, 12, 10), armorMat);
+        lPauldron.scale.set(1.1, 0.9, 1.1);
+        lPauldron.castShadow = true;
+        leftArm.add(lPauldron);
+
+        const lTrim = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.04, 6, 16), goldMat);
+        lTrim.rotation.x = Math.PI / 2;
+        lTrim.position.y = -0.10;
+        leftArm.add(lTrim);
+
+        if (tier.spikes) {
+          const sp = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.34, 6), accentMat);
+          sp.position.set(-0.22, 0.24, 0);
+          sp.rotation.z = 0.55;
+          leftArm.add(sp);
+        }
+
+        const lUpper = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.12, 0.36, 8), darkSteelMat);
+        lUpper.position.y = -0.26;
+        leftArm.add(lUpper);
+
+        const lBracer = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 0.30, 8), leatherMat);
+        lBracer.position.set(0, -0.50, 0.08);
+        lBracer.rotation.x = -0.4;
+        leftArm.add(lBracer);
+
+        const lGauntlet = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.20, 0.24), armorMat);
+        lGauntlet.position.set(0, -0.62, 0.18);
+        leftArm.add(lGauntlet);
+
+        // --- Right Arm: Pauldron + Gauntlet + Detailed Broadsword ---
+        const rightArm = new THREE.Group();
+        rightArm.position.set(0.68, 1.84, 0);
+        body.add(rightArm);
+
+        const rPauldron = lPauldron.clone();
+        rightArm.add(rPauldron);
+        const rTrim = lTrim.clone();
+        rightArm.add(rTrim);
+
+        if (tier.spikes) {
+          const spR = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.34, 6), accentMat);
+          spR.position.set(0.22, 0.24, 0);
+          spR.rotation.z = -0.55;
+          rightArm.add(spR);
+        }
+
+        const rUpper = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.12, 0.36, 8), darkSteelMat);
+        rUpper.position.y = -0.26;
+        rightArm.add(rUpper);
+
+        const rGauntlet = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.20, 0.24), armorMat);
+        rGauntlet.position.set(0, -0.54, 0.16);
+        rightArm.add(rGauntlet);
+
+        // Detailed Sword (faces forward along +Z when arm extends)
+        const swordGroup = new THREE.Group();
+        swordGroup.position.set(0, -0.54, 0.24);
+        swordGroup.rotation.x = Math.PI * 0.42;
+
+        const pommel = new THREE.Mesh(new THREE.OctahedronGeometry(0.095, 0), goldMat);
+        pommel.position.y = -0.22;
+        swordGroup.add(pommel);
+
+        const grip = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.05, 0.38, 8), leatherMat);
+        swordGroup.add(grip);
+
+        const crossguard = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.11, 0.14), goldMat);
+        crossguard.position.y = 0.20;
+        swordGroup.add(crossguard);
+
+        [-0.28, 0.28].forEach(ox => {
+          const cap = new THREE.Mesh(new THREE.SphereGeometry(0.075, 8, 8), accentMat);
+          cap.position.set(ox, 0.20, 0);
+          swordGroup.add(cap);
+        });
+
+        const bladeLen = 1.45 + idx * 0.065;
+        const blade = new THREE.Mesh(new THREE.BoxGeometry(0.19, bladeLen, 0.06), weaponMat);
+        blade.position.y = 0.26 + bladeLen * 0.5;
+        blade.castShadow = true;
+        swordGroup.add(blade);
+
+        const fuller = new THREE.Mesh(new THREE.BoxGeometry(0.06, bladeLen * 0.78, 0.072), darkSteelMat);
+        fuller.position.y = 0.26 + bladeLen * 0.46;
+        swordGroup.add(fuller);
+
+        const tip = new THREE.Mesh(new THREE.ConeGeometry(0.135, 0.34, 4), weaponMat);
+        tip.position.y = 0.26 + bladeLen + 0.16;
+        tip.rotation.y = Math.PI / 4;
+        swordGroup.add(tip);
+
+        rightArm.add(swordGroup);
+
+        // Tier Accessory: Glowing Wings
+        let wingsGroup = null;
+        if (tier.wings) {
+          wingsGroup = new THREE.Group();
+          wingsGroup.position.set(0, 1.82, -0.44);
+          const wingMat = new THREE.MeshBasicMaterial({ color: tier.accent, transparent: true, opacity: 0.78, side: THREE.DoubleSide });
+          [-1, 1].forEach(side => {
+            const w = new THREE.Group();
+            for (let f = 0; f < 3; f++) {
+              const feather = new THREE.Mesh(new THREE.BoxGeometry(0.22, 1.25 - f * 0.24, 0.04), wingMat);
+              feather.position.set(side * (0.48 + f * 0.28), 0.18 - f * 0.18, -0.05 * f);
+              feather.rotation.z = side * (-0.52 - f * 0.22);
+              w.add(feather);
+            }
+            wingsGroup.add(w);
+          });
+          body.add(wingsGroup);
+        }
+
+        // Tier Accessory: Orbiting Runes
+        const runeMeshes = [];
+        if (tier.runes > 0) {
+          const runeMat = new THREE.MeshBasicMaterial({ color: tier.accent });
+          for (let r = 0; r < tier.runes; r++) {
+            const rune = new THREE.Mesh(new THREE.OctahedronGeometry(0.14, 0), runeMat);
+            root.add(rune);
+            runeMeshes.push(rune);
+          }
+        }
+
+        // Tier Accessory: Ground Aura Ring
+        if (idx >= 5) {
+          const aura = new THREE.Mesh(
+            new THREE.RingGeometry(1.05, 1.28, 32),
+            new THREE.MeshBasicMaterial({ color: tier.accent, side: THREE.DoubleSide, transparent: true, opacity: 0.58 })
+          );
+          aura.rotation.x = -Math.PI / 2;
+          aura.position.y = 0.05;
+          root.add(aura);
+        }
+
+        root.scale.setScalar(tier.scale);
+        return {
+          root, body, leftLeg, rightLeg, leftArm, rightArm, swordGroup, cape, wingsGroup, runeMeshes,
+          bladeLen, tierIdx: idx,
+          parts: [torsoGroup, headGroup, leftArm, rightArm, leftLeg, rightLeg]
+        };
       }
 
-      const camTarget = playerKnight.root.position.clone().add(new THREE.Vector3(0, 11.5, 13.5));
-      camera.position.lerp(camTarget, Math.min(1, dt * 7));
-      camera.lookAt(playerKnight.root.position.x, 1.4, playerKnight.root.position.z);
+      // --- Ragdoll Debris & Dash Afterimages ---
+      const debris = [];
+      const afterimages = [];
+      const ghostGeo = new THREE.CylinderGeometry(0.42, 0.50, 1.85, 10);
 
-      renderer.render(scene, camera);
-    }
-    requestAnimationFrame(animate);
+      function spawnAfterimage(pos, yaw, colorHex) {
+        const mat = new THREE.MeshBasicMaterial({ color: colorHex || 0x38bdf8, transparent: true, opacity: 0.45, depthWrite: false });
+        const m = new THREE.Mesh(ghostGeo, mat);
+        m.position.set(pos.x, 1.1, pos.z);
+        m.rotation.y = yaw;
+        scene.add(m);
+        afterimages.push({ mesh: m, life: 0.24, maxLife: 0.24 });
+      }
 
-    window.addEventListener('resize', () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
-    });
+      function spawnDismember(worldPos, tierIdx) {
+        const temp = buildKnightModel(tierIdx);
+        temp.root.position.copy(worldPos);
+        temp.root.updateMatrixWorld(true);
+        temp.parts.forEach((p) => {
+          const wp = new THREE.Vector3();
+          const wq = new THREE.Quaternion();
+          const ws = new THREE.Vector3();
+          p.getWorldPosition(wp);
+          p.getWorldQuaternion(wq);
+          p.getWorldScale(ws);
+          const clone = p.clone(true);
+          clone.position.copy(wp);
+          clone.quaternion.copy(wq);
+          clone.scale.copy(ws);
+          scene.add(clone);
+          debris.push({
+            mesh: clone,
+            vel: new THREE.Vector3((Math.random() - 0.5) * 14, 5.5 + Math.random() * 8, (Math.random() - 0.5) * 14),
+            rotVel: new THREE.Vector3((Math.random() - 0.5) * 13, (Math.random() - 0.5) * 13, (Math.random() - 0.5) * 13),
+            life: 3.0
+          });
+        });
+      }
+
+      // --- Velocity-Colored Sword Ribbon Trail ---
+      const TRAIL_SEGS = 12;
+      const trailGeo = new THREE.BufferGeometry();
+      trailGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array((TRAIL_SEGS + 1) * 2 * 3), 3));
+      const trailIdx = [];
+      for (let i = 0; i < TRAIL_SEGS; i++) {
+        const a = i * 2, b = a + 1, c = a + 2, d = a + 3;
+        trailIdx.push(a, b, c, b, d, c);
+      }
+      trailGeo.setIndex(trailIdx);
+      const trailMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false });
+      const trailMesh = new THREE.Mesh(trailGeo, trailMat);
+      trailMesh.frustumCulled = false;
+      scene.add(trailMesh);
+      const trailHistory = Array.from({ length: TRAIL_SEGS + 1 }, () => ({ base: new THREE.Vector3(), tip: new THREE.Vector3() }));
+
+      // --- Player & Local Preview Practice Knights ---
+      let gameActive = false;
+      let playerName = 'Knight';
+      let playerKills = 0;
+      let playerTier = 0;
+      let playerHP = 100;
+      let stamina = 100;
+      let exhausted = false;
+      let walkCycle = 0;
+      let ghostTimer = 0;
+      let swordMouseDown = false;
+      let lastMouseX = 0, lastMouseY = 0;
+      let swordYaw = 0, swordPitch = 0, swordSpeed = 0;
+      let prevTipWorld = new THREE.Vector3();
+      let tipWorld = new THREE.Vector3();
+      let baseWorld = new THREE.Vector3();
+      let lastHitTime = 0;
+
+      let playerKnight = buildKnightModel(0);
+      playerKnight.root.position.set(0, 0, 0);
+      scene.add(playerKnight.root);
+
+      const practiceBots = [];
+      const BOT_NAMES = ['Aldric', 'Bjorn', 'Valkyrie', 'Gideon', 'Morwen', 'Kael'];
+      function initPracticeBots() {
+        practiceBots.forEach(b => scene.remove(b.model.root));
+        practiceBots.length = 0;
+        for (let i = 0; i < 5; i++) {
+          const tier = (i * 2) % 10;
+          const model = buildKnightModel(tier);
+          const a = (i / 5) * Math.PI * 2;
+          model.root.position.set(Math.cos(a) * 12, 0, Math.sin(a) * 12);
+          scene.add(model.root);
+          practiceBots.push({
+            name: BOT_NAMES[i],
+            model,
+            tier,
+            hp: 100,
+            kills: tier * KILLS_PER_TIER,
+            swingTimer: 1.0 + Math.random() * 1.6,
+            respawnTimer: 0,
+            walk: Math.random() * 6
+          });
+        }
+      }
+      initPracticeBots();
+
+      // --- Optional Socket.io Connection (only on real HTTP/HTTPS server) ---
+      const remoteKnights = new Map();
+      let remoteLeaderboard = [];
+      let socket = null;
+      let netConnected = false;
+      const netBadge = document.getElementById('netBadge');
+      const menuStatus = document.getElementById('menuStatus');
+
+      function setNetUI(connected, label) {
+        netConnected = connected;
+        netBadge.textContent = label;
+        netBadge.className = connected ? 'online' : 'offline';
+        menuStatus.textContent = label;
+        menuStatus.className = connected ? 'online' : '';
+      }
+
+      if (window.location.protocol.startsWith('http')) {
+        const s = document.createElement('script');
+        s.src = '/socket.io/socket.io.js';
+        s.onload = () => {
+          if (typeof window.io !== 'function') return;
+          socket = window.io({ transports: ['websocket', 'polling'], reconnectionAttempts: 4, timeout: 10000 });
+          socket.on('connect', () => {
+            setNetUI(true, 'Online · Connected');
+            practiceBots.forEach(b => b.model.root.visible = false);
+            if (gameActive) socket.emit('join', playerName);
+          });
+          socket.on('disconnect', () => setNetUI(false, 'Offline · Arena Preview'));
+          socket.on('leaderboard', (list) => { remoteLeaderboard = Array.isArray(list) ? list : []; renderLeaderboard(); });
+          socket.on('dismember', (ev) => {
+            if (ev.targetId === socket.id) {
+              spawnDismember(playerKnight.root.position, playerTier);
+              if (ev.lethal) onPlayerDeath();
+            } else {
+              const rk = remoteKnights.get(ev.targetId);
+              if (rk) spawnDismember(rk.root.position, rk.tier || 0);
+            }
+          });
+          socket.on('kill', (ev) => {
+            if (ev.killerId === socket.id) {
+              playerKills = ev.killerKills ?? playerKills + 1;
+              if (ev.killerTier > playerTier) rebuildPlayerTier(ev.killerTier, true);
+            }
+          });
+          socket.on('snapshot', (list) => {
+            if (!Array.isArray(list)) return;
+            const seen = new Set();
+            list.forEach((p) => {
+              if (p.id === socket.id) { playerHP = p.hp ?? playerHP; return; }
+              seen.add(p.id);
+              let entry = remoteKnights.get(p.id);
+              if (!entry || entry.tier !== p.tier) {
+                if (entry) scene.remove(entry.root);
+                const m = buildKnightModel(p.tier || 0);
+                entry = { id: p.id, root: m.root, armPivot: m.rightArm, tier: p.tier || 0, alive: p.alive !== false, targetPos: new THREE.Vector3(p.x || 0, 0, p.z || 0) };
+                scene.add(entry.root);
+                remoteKnights.set(p.id, entry);
+              }
+              entry.alive = p.alive !== false;
+              entry.root.visible = entry.alive;
+              entry.targetPos.set(p.x || 0, 0, p.z || 0);
+              entry.root.rotation.y = p.rotY || 0;
+              entry.armPivot.rotation.set(p.swordPitch || 0, p.swordYaw || 0, 0);
+            });
+            for (const [id, entry] of remoteKnights.entries()) {
+              if (!seen.has(id)) { scene.remove(entry.root); remoteKnights.delete(id); }
+            }
+          });
+        };
+        s.onerror = () => setNetUI(false, 'Local Arena Preview');
+        document.head.appendChild(s);
+      }
+
+      // --- Controls ---
+      const keys = new Set();
+      let sprintHeld = false;
+      let joyVec = { x: 0, y: 0 };
+
+      window.addEventListener('keydown', (e) => {
+        if (e.code === 'Tab') { e.preventDefault(); returnToMenu(); return; }
+        keys.add(e.code);
+        if (e.code === 'Space' || e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'KeyQ') sprintHeld = true;
+      });
+      window.addEventListener('keyup', (e) => {
+        keys.delete(e.code);
+        if (e.code === 'Space' || e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'KeyQ') sprintHeld = false;
+      });
+      window.addEventListener('blur', () => {
+        keys.clear(); sprintHeld = false; swordMouseDown = false; canvas.classList.remove('sword-held');
+      });
+
+      canvas.addEventListener('mousedown', (e) => {
+        if (!gameActive || e.button !== 0) return;
+        swordMouseDown = true;
+        lastMouseX = e.clientX;
+        lastMouseY = e.clientY;
+        canvas.classList.add('sword-held');
+      });
+      window.addEventListener('mouseup', () => {
+        swordMouseDown = false;
+        canvas.classList.remove('sword-held');
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (!gameActive || !swordMouseDown) return;
+        const dx = e.clientX - lastMouseX;
+        const dy = e.clientY - lastMouseY;
+        lastMouseX = e.clientX;
+        lastMouseY = e.clientY;
+        swordYaw = Math.max(-1.65, Math.min(1.65, swordYaw - dx * 0.014));
+        swordPitch = Math.max(-1.25, Math.min(1.15, swordPitch + dy * 0.012));
+        swordSpeed = Math.min(28, Math.hypot(dx, dy) * 0.48);
+      });
+
+      const joyZone = document.getElementById('joyZone');
+      const joyKnob = document.getElementById('joyKnob');
+      let joyPointerId = null;
+      joyZone.addEventListener('pointerdown', (e) => { e.stopPropagation(); joyPointerId = e.pointerId; joyZone.setPointerCapture(e.pointerId); updateJoy(e); });
+      joyZone.addEventListener('pointermove', (e) => { if (e.pointerId === joyPointerId) updateJoy(e); });
+      joyZone.addEventListener('pointerup', (e) => {
+        if (e.pointerId === joyPointerId) { joyPointerId = null; joyVec = { x: 0, y: 0 }; joyKnob.style.transform = 'translate(0px, 0px)'; }
+      });
+      function updateJoy(e) {
+        const r = joyZone.getBoundingClientRect();
+        let dx = e.clientX - (r.left + r.width / 2);
+        let dy = e.clientY - (r.top + r.height / 2);
+        const dist = Math.hypot(dx, dy);
+        if (dist > 36) { dx = (dx / dist) * 36; dy = (dy / dist) * 36; }
+        joyVec = { x: dx / 36, y: dy / 36 };
+        joyKnob.style.transform = `translate(${dx}px, ${dy}px)`;
+      }
+
+      document.getElementById('sprintBtn').addEventListener('pointerdown', (e) => { e.stopPropagation(); sprintHeld = true; });
+      window.addEventListener('pointerup', () => { sprintHeld = false; });
+
+      function rebuildPlayerTier(tierIdx, announce = false) {
+        const pos = playerKnight.root.position.clone();
+        const rotY = playerKnight.root.rotation.y;
+        scene.remove(playerKnight.root);
+        playerTier = Math.max(0, Math.min(19, tierIdx));
+        playerKnight = buildKnightModel(playerTier);
+        playerKnight.root.position.copy(pos);
+        playerKnight.root.rotation.y = rotY;
+        scene.add(playerKnight.root);
+
+        const t = WARRIOR_TIERS[playerTier];
+        document.getElementById('tierBadge').textContent = `T${playerTier + 1} · ${t.name}`;
+        if (announce) {
+          const banner = document.getElementById('evoBanner');
+          banner.textContent = `EVOLVED: Tier ${playerTier + 1} — ${t.name}!`;
+          banner.style.display = 'block';
+          clearTimeout(banner._t);
+          banner._t = setTimeout(() => { banner.style.display = 'none'; }, 2400);
+        }
+      }
+
+      function renderLeaderboard() {
+        const el = document.getElementById('lbRows');
+        let rows = [];
+        if (netConnected && remoteLeaderboard.length) {
+          rows = remoteLeaderboard.map(r => ({
+            name: r.name, kills: r.kills, tier: r.tier || 0, isMe: socket && r.id === socket.id
+          }));
+        } else {
+          rows = [
+            { name: playerName, kills: playerKills, tier: playerTier, isMe: true },
+            ...practiceBots.map(b => ({ name: b.name, kills: b.kills, tier: b.tier, isMe: false }))
+          ].sort((a, b) => b.kills - a.kills).slice(0, 7);
+        }
+        el.innerHTML = rows.map((r, i) =>
+          `<div class="lb-row ${r.isMe ? 'me' : ''}"><span>#${i + 1} ${r.name}</span><span>${r.kills}k · T${r.tier + 1}</span></div>`
+        ).join('');
+      }
+
+      function startGame() {
+        playerName = (document.getElementById('nickInput').value || 'Knight').trim().slice(0, 14) || 'Knight';
+        playerKills = 0; playerHP = 100; stamina = 100; exhausted = false;
+        playerKnight.root.visible = true;
+        playerKnight.root.position.set(0, 0, 0);
+        playerKnight.root.rotation.y = 0;
+        rebuildPlayerTier(0, false);
+        if (!netConnected) initPracticeBots();
+        document.getElementById('menuOverlay').style.display = 'none';
+        document.getElementById('deathOverlay').style.display = 'none';
+        document.getElementById('hud').style.display = 'block';
+        gameActive = true;
+        if (socket && netConnected) socket.emit('join', playerName);
+        renderLeaderboard();
+      }
+
+      function returnToMenu() {
+        gameActive = false; swordMouseDown = false; sprintHeld = false;
+        canvas.classList.remove('sword-held');
+        document.getElementById('hud').style.display = 'none';
+        document.getElementById('deathOverlay').style.display = 'none';
+        document.getElementById('menuOverlay').style.display = 'flex';
+      }
+
+      function onPlayerDeath() {
+        gameActive = false; swordMouseDown = false; canvas.classList.remove('sword-held');
+        playerKnight.root.visible = false;
+        document.getElementById('deathStats').textContent =
+          `Reached Tier ${playerTier + 1} (${WARRIOR_TIERS[playerTier].name}) with ${playerKills} kills.`;
+        document.getElementById('deathOverlay').style.display = 'flex';
+      }
+
+      document.getElementById('playBtn').addEventListener('click', startGame);
+      document.getElementById('respawnBtn').addEventListener('click', () => {
+        if (socket && netConnected) socket.emit('respawn');
+        startGame();
+      });
+
+      // --- Main Animation Loop ---
+      let prevTime = performance.now();
+      let lastEmit = 0;
+      const camTargetPos = new THREE.Vector3();
+      const camLookPos = new THREE.Vector3();
+
+      function animate(now) {
+        requestAnimationFrame(animate);
+        const dt = Math.min(0.05, (now - prevTime) / 1000);
+        prevTime = now;
+
+        // Flicker torches
+        for (let i = 0; i < torchFlames.length; i++) {
+          torchFlames[i].scale.y = 0.85 + Math.sin(now * 0.014 + i * 1.9) * 0.22;
+        }
+
+        // Orbiting runes animation
+        const animateRunes = (m) => {
+          if (!m.runeMeshes || !m.runeMeshes.length) return;
+          for (let r = 0; r < m.runeMeshes.length; r++) {
+            const ang = now * 0.0024 + (r / m.runeMeshes.length) * Math.PI * 2;
+            m.runeMeshes[r].position.set(Math.cos(ang) * 1.35, 1.5 + Math.sin(ang * 2) * 0.35, Math.sin(ang) * 1.35);
+            m.runeMeshes[r].rotation.y += dt * 3;
+          }
+        };
+        animateRunes(playerKnight);
+        practiceBots.forEach(b => animateRunes(b.model));
+
+        // Afterimages
+        for (let i = afterimages.length - 1; i >= 0; i--) {
+          const g = afterimages[i];
+          g.life -= dt;
+          g.mesh.material.opacity = Math.max(0, (g.life / g.maxLife) * 0.45);
+          if (g.life <= 0) { scene.remove(g.mesh); g.mesh.material.dispose(); afterimages.splice(i, 1); }
+        }
+
+        // Debris
+        for (let i = debris.length - 1; i >= 0; i--) {
+          const d = debris[i];
+          d.life -= dt;
+          d.vel.y -= 24 * dt;
+          d.mesh.position.addScaledVector(d.vel, dt);
+          d.mesh.rotation.x += d.rotVel.x * dt;
+          d.mesh.rotation.y += d.rotVel.y * dt;
+          if (d.mesh.position.y < 0.32) {
+            d.mesh.position.y = 0.32;
+            d.vel.y *= -0.35;
+            d.vel.x *= 0.72;
+            d.vel.z *= 0.72;
+          }
+          if (d.life <= 0) { scene.remove(d.mesh); debris.splice(i, 1); }
+        }
+
+        // Remote player smoothing
+        for (const entry of remoteKnights.values()) {
+          entry.root.position.lerp(entry.targetPos, Math.min(1, dt * 14));
+        }
+
+        if (gameActive) {
+          // Turn with A/D (or Left/Right) and move forward/back with W/S (or Up/Down) — classic third-person steering
+          let moveFwd = -joyVec.y;
+          let turnInput = -joyVec.x;
+          if (keys.has('KeyW') || keys.has('ArrowUp')) moveFwd = 1;
+          if (keys.has('KeyS') || keys.has('ArrowDown')) moveFwd = -1;
+          if (keys.has('KeyA') || keys.has('ArrowLeft')) turnInput = 1;
+          if (keys.has('KeyD') || keys.has('ArrowRight')) turnInput = -1;
+
+          playerKnight.root.rotation.y += turnInput * 2.8 * dt;
+          const yaw = playerKnight.root.rotation.y;
+
+          const moving = Math.abs(moveFwd) > 0.05;
+          const canSprint = sprintHeld && !exhausted && stamina > 2 && moving;
+          if (canSprint) {
+            stamina = Math.max(0, stamina - 40 * dt);
+            if (stamina <= 0) exhausted = true;
+            ghostTimer -= dt;
+            if (ghostTimer <= 0) {
+              ghostTimer = 0.06;
+              spawnAfterimage(playerKnight.root.position, yaw, WARRIOR_TIERS[playerTier].accent);
+            }
+          } else {
+            stamina = Math.min(100, stamina + 30 * dt);
+            if (exhausted && stamina >= 25) exhausted = false;
+          }
+
+          const speed = canSprint ? 15.8 : 7.8;
+          const fwdX = Math.sin(yaw);
+          const fwdZ = Math.cos(yaw);
+          playerKnight.root.position.x += fwdX * moveFwd * speed * dt;
+          playerKnight.root.position.z += fwdZ * moveFwd * speed * dt;
+
+          // Keep inside arena wall
+          const distC = Math.hypot(playerKnight.root.position.x, playerKnight.root.position.z);
+          if (distC > ARENA_RADIUS - 1.1) {
+            const s = (ARENA_RADIUS - 1.1) / distC;
+            playerKnight.root.position.x *= s;
+            playerKnight.root.position.z *= s;
+          }
+
+          // Walk & sprint lean animations
+          if (moving) {
+            walkCycle += dt * (canSprint ? 15 : 10) * Math.sign(moveFwd);
+            playerKnight.leftLeg.rotation.x = Math.sin(walkCycle) * 0.45;
+            playerKnight.rightLeg.rotation.x = -Math.sin(walkCycle) * 0.45;
+            playerKnight.leftArm.rotation.x = -Math.sin(walkCycle) * 0.30;
+            playerKnight.body.position.y = Math.abs(Math.sin(walkCycle)) * 0.08;
+            playerKnight.body.rotation.x = THREE.MathUtils.lerp(playerKnight.body.rotation.x, canSprint ? 0.24 : 0.06, 0.2);
+            playerKnight.cape.rotation.x = THREE.MathUtils.lerp(playerKnight.cape.rotation.x, canSprint ? -0.58 : -0.25, 0.16);
+          } else {
+            playerKnight.leftLeg.rotation.x = THREE.MathUtils.lerp(playerKnight.leftLeg.rotation.x, 0, 0.2);
+            playerKnight.rightLeg.rotation.x = THREE.MathUtils.lerp(playerKnight.rightLeg.rotation.x, 0, 0.2);
+            playerKnight.leftArm.rotation.x = THREE.MathUtils.lerp(playerKnight.leftArm.rotation.x, 0, 0.2);
+            playerKnight.body.position.y = THREE.MathUtils.lerp(playerKnight.body.position.y, 0, 0.2);
+            playerKnight.body.rotation.x = THREE.MathUtils.lerp(playerKnight.body.rotation.x, 0, 0.15);
+            playerKnight.cape.rotation.x = THREE.MathUtils.lerp(playerKnight.cape.rotation.x, -0.08, 0.15);
+          }
+
+          // Sword swing + ribbon trail
+          swordSpeed = Math.max(0, swordSpeed - 32 * dt);
+          if (!swordMouseDown) {
+            swordYaw = THREE.MathUtils.lerp(swordYaw, 0, 0.14);
+            swordPitch = THREE.MathUtils.lerp(swordPitch, 0, 0.14);
+          }
+          playerKnight.rightArm.rotation.set(swordPitch, swordYaw, 0);
+
+          playerKnight.swordGroup.updateMatrixWorld(true);
+          prevTipWorld.copy(tipWorld);
+          baseWorld.set(0, 0.2, 0).applyMatrix4(playerKnight.swordGroup.matrixWorld);
+          tipWorld.set(0, 0.4 + playerKnight.bladeLen, 0).applyMatrix4(playerKnight.swordGroup.matrixWorld);
+
+          for (let t = TRAIL_SEGS; t > 0; t--) {
+            trailHistory[t].base.copy(trailHistory[t - 1].base);
+            trailHistory[t].tip.copy(trailHistory[t - 1].tip);
+          }
+          trailHistory[0].base.copy(baseWorld);
+          trailHistory[0].tip.copy(tipWorld);
+          const posArr = trailGeo.attributes.position.array;
+          for (let t = 0; t <= TRAIL_SEGS; t++) {
+            const idx = t * 6;
+            posArr[idx]     = trailHistory[t].base.x;
+            posArr[idx + 1] = trailHistory[t].base.y;
+            posArr[idx + 2] = trailHistory[t].base.z;
+            posArr[idx + 3] = trailHistory[t].tip.x;
+            posArr[idx + 4] = trailHistory[t].tip.y;
+            posArr[idx + 5] = trailHistory[t].tip.z;
+          }
+          trailGeo.attributes.position.needsUpdate = true;
+          trailMat.opacity = swordMouseDown ? Math.min(0.88, swordSpeed / 10) : trailMat.opacity * 0.8;
+          trailMat.color.setHex(swordSpeed >= 7 ? 0xfef08a : 0x38bdf8);
+
+          // Local preview combat vs practice knights
+          if (!netConnected) {
+            practiceBots.forEach((b) => {
+              if (b.respawnTimer > 0) {
+                b.respawnTimer -= dt;
+                if (b.respawnTimer <= 0) {
+                  b.hp = 100;
+                  const a = Math.random() * Math.PI * 2;
+                  b.model.root.position.set(Math.cos(a) * 14, 0, Math.sin(a) * 14);
+                  b.model.root.visible = true;
+                }
+                return;
+              }
+              const toP = new THREE.Vector3().subVectors(playerKnight.root.position, b.model.root.position);
+              toP.y = 0;
+              const d = toP.length();
+              if (d > 2.4) {
+                toP.normalize();
+                b.model.root.position.addScaledVector(toP, 4.4 * dt);
+                b.model.root.rotation.y = Math.atan2(toP.x, toP.z);
+                b.walk += dt * 8;
+                b.model.leftLeg.rotation.x = Math.sin(b.walk) * 0.35;
+                b.model.rightLeg.rotation.x = -Math.sin(b.walk) * 0.35;
+              }
+              b.swingTimer -= dt;
+              if (d < 3.4 && b.swingTimer <= 0) {
+                b.swingTimer = 1.45;
+                b.model.rightArm.rotation.x = -1.0;
+                if (!swordMouseDown || swordSpeed < 5) {
+                  playerHP = Math.max(0, playerHP - 16);
+                  if (playerHP <= 0) {
+                    spawnDismember(playerKnight.root.position, playerTier);
+                    onPlayerDeath();
+                  }
+                }
+              } else {
+                b.model.rightArm.rotation.x *= 0.88;
+              }
+
+              if (swordMouseDown && swordSpeed > 4.5 && d < 3.8 + playerTier * 0.08 && now - lastHitTime > 200) {
+                lastHitTime = now;
+                b.hp -= 55;
+                if (b.hp <= 0) {
+                  b.model.root.visible = false;
+                  b.respawnTimer = 2.8;
+                  spawnDismember(b.model.root.position, b.tier);
+                  playerKills += 1;
+                  const nextTier = Math.min(19, Math.floor(playerKills / KILLS_PER_TIER));
+                  if (nextTier > playerTier) rebuildPlayerTier(nextTier, true);
+                  renderLeaderboard();
+                }
+              }
+            });
+          } else if (socket && swordMouseDown && swordSpeed > 5 && now - lastHitTime > 260) {
+            for (const [id, entry] of remoteKnights.entries()) {
+              if (!entry.alive) continue;
+              if (playerKnight.root.position.distanceTo(entry.root.position) < 3.8 + playerTier * 0.08) {
+                lastHitTime = now;
+                socket.emit('hit', { targetId: id, damage: 50, part: 'torso', hitDir: { x: 0, y: 1, z: 0 } });
+                break;
+              }
+            }
+          }
+
+          if (netConnected && socket && now - lastEmit > 50) {
+            lastEmit = now;
+            socket.emit('state', {
+              x: playerKnight.root.position.x,
+              z: playerKnight.root.position.z,
+              rotY: yaw,
+              isSprinting: canSprint,
+              isSwinging: swordMouseDown && swordSpeed > 5,
+              swordPitch, swordYaw, swordSpeed
+            });
+          }
+
+          document.getElementById('hpFill').style.width = playerHP + '%';
+          document.getElementById('hpText').textContent = Math.ceil(playerHP);
+          document.getElementById('killsText').textContent = playerKills + ' kills';
+          document.getElementById('sprintFill').style.transform = `scaleX(${stamina / 100})`;
+          document.getElementById('sprintLabel').textContent = exhausted ? 'TIRED' : 'SPRINT';
+        }
+
+        // Behind-the-back Third-Person Chase Camera
+        const pYaw = playerKnight.root.rotation.y;
+        const pScale = WARRIOR_TIERS[playerTier].scale;
+        const camDist = 6.8 + pScale * 1.4;
+        const camHeight = 3.8 + pScale * 1.05;
+        const shoulderOffset = 0.65;
+
+        // Forward vector is (sin(pYaw), 0, cos(pYaw))
+        const backX = -Math.sin(pYaw) * camDist - Math.cos(pYaw) * shoulderOffset;
+        const backZ = -Math.cos(pYaw) * camDist + Math.sin(pYaw) * shoulderOffset;
+
+        camTargetPos.set(
+          playerKnight.root.position.x + backX,
+          playerKnight.root.position.y + camHeight,
+          playerKnight.root.position.z + backZ
+        );
+        camera.position.lerp(camTargetPos, Math.min(1, dt * 8.5));
+
+        camLookPos.set(
+          playerKnight.root.position.x + Math.sin(pYaw) * 3.8,
+          playerKnight.root.position.y + 1.85 * pScale,
+          playerKnight.root.position.z + Math.cos(pYaw) * 3.8
+        );
+        camera.lookAt(camLookPos);
+
+        renderer.render(scene, camera);
+      }
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      window.onload = function () {
+        requestAnimationFrame(animate);
+      };
+    })();
   </script>
 </body>
 </html>
