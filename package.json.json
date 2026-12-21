@@ -1,0 +1,13 @@
+{
+  "name": "royal-sprint-io",
+  "version": "1.0.0",
+  "description": "Royal Sprint .io - Multiplayer 3D Sword Combat Game",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  }
+}
