@@ -8,7 +8,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
     html, body {
       width: 100%; height: 100%; overflow: hidden;
-      background: #141b24; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: #f4f6fa;
+      background: #1a2433; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: #f4f6fa;
     }
     #gameCanvas { display: block; width: 100%; height: 100%; touch-action: none; }
 
@@ -22,11 +22,11 @@
     #hud { display: none; position: fixed; inset: 0; pointer-events: none; z-index: 10; }
     .hud-top-left { position: fixed; top: 14px; left: 14px; display: flex; flex-direction: column; gap: 8px; }
     .hud-pill {
-      background: rgba(16, 22, 32, 0.78); border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(16, 22, 32, 0.78); border: 1px solid rgba(255,215,102,0.28);
       backdrop-filter: blur(8px); padding: 7px 12px; border-radius: 10px; font-size: 13px;
       display: flex; align-items: center; gap: 10px;
     }
-    .hp-wrap { width: 180px; height: 12px; background: rgba(255,255,255,0.12); border-radius: 999px; overflow: hidden; }
+    .hp-wrap { width: 180px; height: 12px; background: rgba(255,255,255,0.14); border-radius: 999px; overflow: hidden; }
     #hpFill { width: 100%; height: 100%; background: linear-gradient(90deg, #e04355, #47d17c); transition: width 0.12s; }
     #tierBadge { color: #ffd166; font-weight: 700; }
     #netBadge { color: #facc15; font-size: 12px; font-weight: 700; }
@@ -35,28 +35,29 @@
 
     #leaderboard {
       position: fixed; top: 14px; right: 14px; width: 230px;
-      background: rgba(16, 22, 32, 0.78); border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(16, 22, 32, 0.78); border: 1px solid rgba(255,215,102,0.28);
       backdrop-filter: blur(8px); border-radius: 12px; padding: 10px 12px; font-size: 12px;
     }
-    #leaderboard h3 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #9fb0c7; margin-bottom: 6px; }
+    #leaderboard h3 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #ffd166; margin-bottom: 6px; }
     .lb-row { display: flex; justify-content: space-between; padding: 3px 6px; border-radius: 6px; }
-    .lb-row.me { background: rgba(255, 209, 102, 0.22); color: #ffe59e; font-weight: 700; }
+    .lb-row.me { background: rgba(255, 209, 102, 0.24); color: #ffe59e; font-weight: 700; }
 
     #evoBanner {
       display: none; position: fixed; top: 76px; left: 50%; transform: translateX(-50%);
-      background: rgba(24, 18, 8, 0.88); border: 1px solid #ffd166; color: #ffe59e;
+      background: rgba(24, 18, 8, 0.9); border: 1px solid #ffd166; color: #ffe59e;
       padding: 8px 18px; border-radius: 999px; font-weight: 700; font-size: 14px;
+      box-shadow: 0 0 24px rgba(255,209,102,0.35);
     }
 
     #sprintBtn {
       pointer-events: auto; position: fixed; right: 22px; bottom: 24px;
-      width: 116px; height: 54px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.22);
-      background: rgba(25, 42, 68, 0.86); color: #fff; font-weight: 700; font-size: 13px;
+      width: 116px; height: 54px; border-radius: 14px; border: 1px solid rgba(255,215,102,0.35);
+      background: rgba(25, 42, 68, 0.88); color: #fff; font-weight: 700; font-size: 13px;
       overflow: hidden; cursor: pointer;
     }
     #sprintFill {
       position: absolute; left: 0; bottom: 0; width: 100%; height: 100%;
-      background: linear-gradient(90deg, rgba(56,189,248,0.45), rgba(250,204,21,0.45));
+      background: linear-gradient(90deg, rgba(56,189,248,0.55), rgba(250,204,21,0.55));
       transform-origin: left center; pointer-events: none;
     }
     #sprintLabel { position: relative; z-index: 1; }
@@ -64,35 +65,37 @@
     #joyZone {
       pointer-events: auto; position: fixed; left: 22px; bottom: 22px;
       width: 120px; height: 120px; border-radius: 50%;
-      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22);
     }
     #joyKnob {
       position: absolute; left: 36px; top: 36px; width: 48px; height: 48px; border-radius: 50%;
-      background: rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.4);
     }
 
     .overlay {
       position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
-      background: rgba(10, 14, 22, 0.78); backdrop-filter: blur(6px); z-index: 20;
+      background: rgba(10, 14, 22, 0.72); backdrop-filter: blur(5px); z-index: 20;
     }
     .card {
-      width: min(92vw, 390px); background: #182130; border: 1px solid rgba(255,255,255,0.15);
-      border-radius: 16px; padding: 24px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+      width: min(92vw, 390px); background: linear-gradient(180deg, #1e293b, #141c28);
+      border: 1px solid rgba(255,209,102,0.35);
+      border-radius: 16px; padding: 24px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.55);
     }
-    .card h1 { font-size: 26px; margin-bottom: 6px; color: #ffd166; }
-    .card p { font-size: 13px; color: #b5c3d6; margin-bottom: 14px; line-height: 1.45; }
+    .card h1 { font-size: 26px; margin-bottom: 6px; color: #ffd166; text-shadow: 0 2px 10px rgba(255,209,102,0.35); }
+    .card p { font-size: 13px; color: #c4d1e3; margin-bottom: 14px; line-height: 1.45; }
     #menuStatus { font-size: 12px; margin-bottom: 12px; color: #facc15; font-weight: 600; }
     #menuStatus.online { color: #4ade80; }
     .card input {
-      width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2);
+      width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.22);
       background: #0f1622; color: #fff; font-size: 15px; margin-bottom: 12px; outline: none;
     }
     .btn {
       width: 100%; padding: 12px 16px; border-radius: 10px; border: none; cursor: pointer;
       font-size: 15px; font-weight: 700; background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff;
+      box-shadow: 0 6px 20px rgba(239,68,68,0.35);
     }
     #deathOverlay { display: none; }
-    .controls-hint { margin-top: 12px; font-size: 12px; color: #8da0b8; }
+    .controls-hint { margin-top: 12px; font-size: 12px; color: #9ab0c9; }
   </style>
 </head>
 <body>
@@ -161,27 +164,92 @@
     const KILLS_PER_TIER = 3;
 
     const WARRIOR_TIERS = [
-      { name: 'Squire', color: 0x64748b, accent: 0x94a3b8, weapon: 0xcbd5e1, scale: 0.76 },
-      { name: 'Footman', color: 0x475569, accent: 0x60a5fa, weapon: 0xe2e8f0, scale: 0.79 },
-      { name: 'Militia Blade', color: 0x3b82f6, accent: 0x93c5fd, weapon: 0xf8fafc, scale: 0.82 },
-      { name: 'Royal Knight', color: 0x2563eb, accent: 0xfacc15, weapon: 0xfef08a, scale: 0.85 },
-      { name: 'Viking Raider', color: 0x0284c7, accent: 0xf59e0b, weapon: 0x94a3b8, scale: 0.88 },
-      { name: 'Iron Berserker', color: 0x7c2d12, accent: 0xfb923c, weapon: 0xd97706, scale: 0.91 },
-      { name: 'Emerald Warden', color: 0x059669, accent: 0x6ee7b7, weapon: 0xa7f3d0, scale: 0.94 },
-      { name: 'Crimson Duelist', color: 0xdc2626, accent: 0xfca5a5, weapon: 0xfde047, scale: 0.97 },
-      { name: 'Dark Knight', color: 0x1e293b, accent: 0xa855f7, weapon: 0xc084fc, scale: 1.00 },
-      { name: 'Shadow Reaver', color: 0x312e81, accent: 0x818cf8, weapon: 0xe0e7ff, scale: 1.03 },
-      { name: 'Golden Knight', color: 0xeab308, accent: 0xfef9c3, weapon: 0xfde047, scale: 1.06 },
-      { name: 'Sun Paladin', color: 0xf59e0b, accent: 0xfffbeb, weapon: 0xfef08a, scale: 1.09 },
-      { name: 'Frost Templar', color: 0x06b6d4, accent: 0xcffafe, weapon: 0x67e8f9, scale: 1.12 },
-      { name: 'Infernal Champion', color: 0x991b1b, accent: 0xff6b35, weapon: 0xff9f1c, scale: 1.15 },
-      { name: 'Obsidian Lord', color: 0x0f172a, accent: 0xec4899, weapon: 0xf472b6, scale: 1.18 },
-      { name: 'Astral Vanguard', color: 0x4f46e5, accent: 0x38bdf8, weapon: 0x7dd3fc, scale: 1.21 },
-      { name: 'Dragon Slayer', color: 0xb91c1c, accent: 0xfacc15, weapon: 0xfef08a, scale: 1.24 },
-      { name: 'Mythic Warlord', color: 0x6d28d9, accent: 0xfde047, weapon: 0xfef08a, scale: 1.27 },
-      { name: 'Eternal Emperor', color: 0xd97706, accent: 0x38bdf8, weapon: 0xe0f2fe, scale: 1.30 },
-      { name: 'Cosmic Sovereign', color: 0x111827, accent: 0x38bdf8, weapon: 0xfef08a, scale: 1.34 }
+      { name: 'Squire', color: 0x64748b, accent: 0x94a3b8, weapon: 0xdbeafe, scale: 0.78 },
+      { name: 'Footman', color: 0x475569, accent: 0x60a5fa, weapon: 0xe2e8f0, scale: 0.81 },
+      { name: 'Militia Blade', color: 0x2563eb, accent: 0x93c5fd, weapon: 0xf8fafc, scale: 0.84 },
+      { name: 'Royal Knight', color: 0x1d4ed8, accent: 0xfacc15, weapon: 0xfef08a, scale: 0.87 },
+      { name: 'Viking Raider', color: 0x0284c7, accent: 0xf59e0b, weapon: 0xcbd5e1, scale: 0.90 },
+      { name: 'Iron Berserker', color: 0x9a3412, accent: 0xfb923c, weapon: 0xfdba74, scale: 0.93 },
+      { name: 'Emerald Warden', color: 0x059669, accent: 0x6ee7b7, weapon: 0xa7f3d0, scale: 0.96 },
+      { name: 'Crimson Duelist', color: 0xdc2626, accent: 0xfca5a5, weapon: 0xfde047, scale: 0.99 },
+      { name: 'Dark Knight', color: 0x1e293b, accent: 0xa855f7, weapon: 0xc084fc, scale: 1.02 },
+      { name: 'Shadow Reaver', color: 0x3730a3, accent: 0x818cf8, weapon: 0xe0e7ff, scale: 1.05 },
+      { name: 'Golden Knight', color: 0xeab308, accent: 0xfef9c3, weapon: 0xfde047, scale: 1.08 },
+      { name: 'Sun Paladin', color: 0xf59e0b, accent: 0xfffbeb, weapon: 0xfef08a, scale: 1.11 },
+      { name: 'Frost Templar', color: 0x06b6d4, accent: 0xcffafe, weapon: 0x67e8f9, scale: 1.14 },
+      { name: 'Infernal Champion', color: 0xb91c1c, accent: 0xff6b35, weapon: 0xff9f1c, scale: 1.17 },
+      { name: 'Obsidian Lord', color: 0x18181b, accent: 0xec4899, weapon: 0xf472b6, scale: 1.20 },
+      { name: 'Astral Vanguard', color: 0x4f46e5, accent: 0x38bdf8, weapon: 0x7dd3fc, scale: 1.23 },
+      { name: 'Dragon Slayer', color: 0x991b1b, accent: 0xfacc15, weapon: 0xfef08a, scale: 1.26 },
+      { name: 'Mythic Warlord', color: 0x6d28d9, accent: 0xfde047, weapon: 0xfef08a, scale: 1.29 },
+      { name: 'Eternal Emperor', color: 0xd97706, accent: 0x38bdf8, weapon: 0xe0f2fe, scale: 1.32 },
+      { name: 'Cosmic Sovereign', color: 0x111827, accent: 0x38bdf8, weapon: 0xfef08a, scale: 1.36 }
     ];
+
+    // Procedural Canvas Textures (Cobblestone, Grass, Castle Stone)
+    function makeCobbleTexture() {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#5a5248';
+      ctx.fillRect(0, 0, 512, 512);
+      const rows = 12, cols = 8;
+      const rh = 512 / rows, cw = 512 / cols;
+      for (let r = 0; r < rows; r++) {
+        const offset = (r % 2) * (cw / 2);
+        for (let col = -1; col <= cols; col++) {
+          const x = col * cw + offset;
+          const y = r * rh;
+          const shade = 115 + Math.floor(Math.random() * 45);
+          ctx.fillStyle = `rgb(${shade + 8}, ${shade + 2}, ${shade - 8})`;
+          ctx.beginPath();
+          ctx.roundRect(x + 3, y + 3, cw - 6, rh - 6, 8);
+          ctx.fill();
+          ctx.fillStyle = 'rgba(255,255,255,0.08)';
+          ctx.fillRect(x + 6, y + 5, cw - 16, 4);
+        }
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(5, 5);
+      return tex;
+    }
+
+    function makeGrassTexture() {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#2d6a3e';
+      ctx.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 650; i++) {
+        ctx.fillStyle = Math.random() > 0.5 ? '#3b8c4e' : '#245432';
+        ctx.fillRect(Math.random() * 256, Math.random() * 256, 3, 7);
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(6, 6);
+      return tex;
+    }
+
+    function makeWallTexture() {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#4f4a45';
+      ctx.fillRect(0, 0, 256, 256);
+      for (let r = 0; r < 6; r++) {
+        const off = (r % 2) * 32;
+        for (let x = -32; x < 288; x += 64) {
+          const s = 128 + Math.floor(Math.random() * 32);
+          ctx.fillStyle = `rgb(${s}, ${s - 5}, ${s - 10})`;
+          ctx.fillRect(x + off + 2, r * 42 + 2, 60, 38);
+        }
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(14, 1);
+      return tex;
+    }
 
     const canvas = document.getElementById('gameCanvas');
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
@@ -190,63 +258,145 @@
     renderer.shadowMap.enabled = true;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x141d2b);
-    scene.fog = new THREE.Fog(0x141d2b, 38, 82);
+    scene.background = new THREE.Color(0x87b8e8);
+    scene.fog = new THREE.Fog(0x9bc4e8, 46, 110);
 
-    const camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 0.1, 160);
-    camera.position.set(0, 11, 14);
+    const camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 0.1, 180);
+    camera.position.set(0, 11.5, 14);
 
-    scene.add(new THREE.AmbientLight(0xc8d8f0, 0.75));
-    const dirLight = new THREE.DirectionalLight(0xfff3d6, 1.15);
-    dirLight.position.set(16, 26, 14);
+    // Rich daylight + warm hemisphere lighting
+    scene.add(new THREE.HemisphereLight(0xcfe8ff, 0x4b5d3f, 0.85));
+    const dirLight = new THREE.DirectionalLight(0xfff4d6, 1.25);
+    dirLight.position.set(20, 32, 16);
     dirLight.castShadow = true;
+    dirLight.shadow.mapSize.width = 1024;
+    dirLight.shadow.mapSize.height = 1024;
     scene.add(dirLight);
 
-    const arenaFloor = new THREE.Mesh(
-      new THREE.CylinderGeometry(ARENA_RADIUS, ARENA_RADIUS, 1.2, 32),
-      new THREE.MeshStandardMaterial({ color: 0x374151, roughness: 0.85 })
+    // Outer grass ground
+    const grassGround = new THREE.Mesh(
+      new THREE.CylinderGeometry(ARENA_RADIUS + 26, ARENA_RADIUS + 26, 0.6, 48),
+      new THREE.MeshStandardMaterial({ map: makeGrassTexture(), roughness: 0.95 })
     );
-    arenaFloor.position.y = -0.6;
+    grassGround.position.y = -0.8;
+    grassGround.receiveShadow = true;
+    scene.add(grassGround);
+
+    // Cobblestone arena floor
+    const arenaFloor = new THREE.Mesh(
+      new THREE.CylinderGeometry(ARENA_RADIUS, ARENA_RADIUS, 1.0, 36),
+      new THREE.MeshStandardMaterial({ map: makeCobbleTexture(), roughness: 0.88 })
+    );
+    arenaFloor.position.y = -0.5;
     arenaFloor.receiveShadow = true;
     scene.add(arenaFloor);
 
-    const rim = new THREE.Mesh(
-      new THREE.TorusGeometry(ARENA_RADIUS, 0.55, 12, 48),
-      new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.4, roughness: 0.5 })
+    // Center Royal Emblem Ring
+    const centerRing = new THREE.Mesh(
+      new THREE.RingGeometry(4.2, 4.75, 48),
+      new THREE.MeshBasicMaterial({ color: 0xfacc15, side: THREE.DoubleSide, transparent: true, opacity: 0.65 })
     );
-    rim.rotation.x = Math.PI / 2;
-    rim.position.y = 0.25;
-    scene.add(rim);
+    centerRing.rotation.x = -Math.PI / 2;
+    centerRing.position.y = 0.02;
+    scene.add(centerRing);
+
+    // Castle walls, stone pillars, banners & flickering torches
+    const wallTex = makeWallTexture();
+    const castleWall = new THREE.Mesh(
+      new THREE.CylinderGeometry(ARENA_RADIUS + 0.6, ARENA_RADIUS + 0.9, 4.2, 36, 1, true),
+      new THREE.MeshStandardMaterial({ map: wallTex, roughness: 0.9, side: THREE.DoubleSide })
+    );
+    castleWall.position.y = 1.8;
+    scene.add(castleWall);
+
+    const wallTrim = new THREE.Mesh(
+      new THREE.TorusGeometry(ARENA_RADIUS + 0.6, 0.55, 10, 48),
+      new THREE.MeshStandardMaterial({ color: 0x9e958a, roughness: 0.75 })
+    );
+    wallTrim.rotation.x = Math.PI / 2;
+    wallTrim.position.y = 3.9;
+    scene.add(wallTrim);
+
+    const torchFlames = [];
+    const pillarMat = new THREE.MeshStandardMaterial({ color: 0x7a746c, roughness: 0.8 });
+    const bannerMat = new THREE.MeshStandardMaterial({ color: 0x1d4ed8, roughness: 0.6, side: THREE.DoubleSide });
+    const bannerTrimMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.6, roughness: 0.3 });
+
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2;
+      const px = Math.cos(a) * (ARENA_RADIUS + 0.45);
+      const pz = Math.sin(a) * (ARENA_RADIUS + 0.45);
+
+      const pillar = new THREE.Mesh(new THREE.BoxGeometry(1.9, 6.2, 1.9), pillarMat);
+      pillar.position.set(px, 2.8, pz);
+      pillar.lookAt(0, 2.8, 0);
+      pillar.castShadow = true;
+      scene.add(pillar);
+
+      // Royal blue banner
+      const banner = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 2.8), bannerMat);
+      banner.position.set(Math.cos(a) * (ARENA_RADIUS - 0.55), 2.9, Math.sin(a) * (ARENA_RADIUS - 0.55));
+      banner.lookAt(0, 2.9, 0);
+      scene.add(banner);
+
+      const trim = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.25), bannerTrimMat);
+      trim.position.set(Math.cos(a) * (ARENA_RADIUS - 0.54), 1.65, Math.sin(a) * (ARENA_RADIUS - 0.54));
+      trim.lookAt(0, 1.65, 0);
+      scene.add(trim);
+
+      // Torch flame
+      const flame = new THREE.Mesh(
+        new THREE.ConeGeometry(0.32, 0.85, 8),
+        new THREE.MeshBasicMaterial({ color: 0xff8c1a })
+      );
+      flame.position.set(px, 6.3, pz);
+      scene.add(flame);
+      torchFlames.push(flame);
+    }
 
     function buildKnight(tierIdx = 0) {
       const tier = WARRIOR_TIERS[Math.max(0, Math.min(19, tierIdx))];
       const root = new THREE.Group();
 
-      const armorMat = new THREE.MeshStandardMaterial({ color: tier.color, metalness: 0.55, roughness: 0.35 });
-      const accentMat = new THREE.MeshStandardMaterial({ color: tier.accent, emissive: tier.accent, emissiveIntensity: 0.25 });
-      const weaponMat = new THREE.MeshStandardMaterial({ color: tier.weapon, metalness: 0.8, roughness: 0.2 });
+      const armorMat = new THREE.MeshStandardMaterial({ color: tier.color, metalness: 0.6, roughness: 0.3 });
+      const accentMat = new THREE.MeshStandardMaterial({ color: tier.accent, emissive: tier.accent, emissiveIntensity: 0.3 });
+      const weaponMat = new THREE.MeshStandardMaterial({ color: tier.weapon, metalness: 0.85, roughness: 0.18 });
+      const leatherMat = new THREE.MeshStandardMaterial({ color: 0x5c3a21, roughness: 0.85 });
 
-      const torso = new THREE.Mesh(new THREE.BoxGeometry(1.05, 1.35, 0.65), armorMat);
+      const torso = new THREE.Mesh(new THREE.BoxGeometry(1.08, 1.38, 0.68), armorMat);
       torso.position.y = 1.45;
       torso.castShadow = true;
       root.add(torso);
 
-      const head = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.72, 0.72), armorMat);
+      const tabard = new THREE.Mesh(new THREE.BoxGeometry(0.62, 1.05, 0.72), accentMat);
+      tabard.position.y = 1.28;
+      root.add(tabard);
+
+      const head = new THREE.Mesh(new THREE.BoxGeometry(0.74, 0.74, 0.74), armorMat);
       head.position.y = 2.55;
       head.castShadow = true;
       root.add(head);
 
-      const hornL = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.65, 6), accentMat);
-      hornL.position.set(-0.42, 2.95, 0);
+      const visor = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.14, 0.08), new THREE.MeshBasicMaterial({ color: 0x0b0f17 }));
+      visor.position.set(0, 2.58, 0.36);
+      root.add(visor);
+
+      const hornL = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.72, 6), accentMat);
+      hornL.position.set(-0.44, 2.98, 0);
       hornL.rotation.z = 0.45;
       root.add(hornL);
 
       const hornR = hornL.clone();
-      hornR.position.x = 0.42;
+      hornR.position.x = 0.44;
       hornR.rotation.z = -0.45;
       root.add(hornR);
 
-      const legL = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.85, 0.42), armorMat);
+      const cape = new THREE.Mesh(new THREE.BoxGeometry(0.95, 1.45, 0.1), accentMat);
+      cape.position.set(0, 1.35, -0.42);
+      cape.rotation.x = 0.18;
+      root.add(cape);
+
+      const legL = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.85, 0.42), leatherMat);
       legL.position.set(-0.28, 0.45, 0);
       root.add(legL);
 
@@ -255,7 +405,7 @@
       root.add(legR);
 
       const armPivot = new THREE.Group();
-      armPivot.position.set(0.72, 1.95, 0);
+      armPivot.position.set(0.74, 1.95, 0);
       root.add(armPivot);
 
       const arm = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.9, 0.32), armorMat);
@@ -263,15 +413,19 @@
       arm.rotation.x = Math.PI / 3;
       armPivot.add(arm);
 
-      const bladeLen = 1.8 + tierIdx * 0.08;
-      const blade = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.08, bladeLen), weaponMat);
-      blade.position.set(0, -0.35, 0.6 + bladeLen * 0.5);
+      const guard = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.14, 0.16), bannerTrimMat);
+      guard.position.set(0, -0.35, 0.65);
+      armPivot.add(guard);
+
+      const bladeLen = 1.9 + tierIdx * 0.085;
+      const blade = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.08, bladeLen), weaponMat);
+      blade.position.set(0, -0.35, 0.68 + bladeLen * 0.5);
       armPivot.add(blade);
 
-      if (tierIdx >= 10) {
+      if (tierIdx >= 6) {
         const aura = new THREE.Mesh(
-          new THREE.RingGeometry(1.15, 1.38, 28),
-          new THREE.MeshBasicMaterial({ color: tier.accent, side: THREE.DoubleSide, transparent: true, opacity: 0.55 })
+          new THREE.RingGeometry(1.18, 1.42, 32),
+          new THREE.MeshBasicMaterial({ color: tier.accent, side: THREE.DoubleSide, transparent: true, opacity: 0.6 })
         );
         aura.rotation.x = -Math.PI / 2;
         aura.position.y = 0.06;
@@ -279,7 +433,7 @@
       }
 
       root.scale.setScalar(tier.scale);
-      return { root, armPivot, parts: [torso, head, hornL, hornR, legL, legR, blade] };
+      return { root, armPivot, blade, parts: [torso, head, hornL, hornR, legL, legR, blade] };
     }
 
     const debris = [];
@@ -335,7 +489,7 @@
 
     if (typeof io !== 'function') {
       setNetStatus(false, 'Server not reachable (open via Render URL)');
-      showError('Socket.io did not load. Make sure you are opening your live Render URL, not index.html directly.');
+      showError('Socket.io did not load. Make sure you are opening your live Render URL.');
     } else {
       socket = io({
         transports: ['websocket', 'polling'],
@@ -349,13 +503,8 @@
         if (gameActive) socket.emit('join', playerName);
       });
 
-      socket.on('connect_error', () => {
-        setNetStatus(false, 'Waking up server... retrying');
-      });
-
-      socket.on('disconnect', () => {
-        setNetStatus(false, 'Disconnected · Reconnecting...');
-      });
+      socket.on('connect_error', () => setNetStatus(false, 'Waking up server... retrying'));
+      socket.on('disconnect', () => setNetStatus(false, 'Disconnected · Reconnecting...'));
 
       socket.on('joined', (data) => {
         if (data?.player) {
@@ -394,9 +543,7 @@
       socket.on('kill', (ev) => {
         if (ev.killerId === socket.id) {
           playerKills = ev.killerKills ?? playerKills + 1;
-          if (ev.killerTier > playerTier) {
-            rebuildPlayerTier(ev.killerTier, true);
-          }
+          if (ev.killerTier > playerTier) rebuildPlayerTier(ev.killerTier, true);
         }
       });
 
@@ -452,27 +599,16 @@
     let joyVec = { x: 0, y: 0 };
 
     window.addEventListener('keydown', (e) => {
-      if (e.code === 'Tab') {
-        e.preventDefault();
-        returnToMenu();
-        return;
-      }
+      if (e.code === 'Tab') { e.preventDefault(); returnToMenu(); return; }
       keys.add(e.code);
-      if (e.code === 'Space' || e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'KeyQ') {
-        sprintHeld = true;
-      }
+      if (e.code === 'Space' || e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'KeyQ') sprintHeld = true;
     });
     window.addEventListener('keyup', (e) => {
       keys.delete(e.code);
-      if (e.code === 'Space' || e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'KeyQ') {
-        sprintHeld = false;
-      }
+      if (e.code === 'Space' || e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'KeyQ') sprintHeld = false;
     });
     window.addEventListener('blur', () => {
-      keys.clear();
-      sprintHeld = false;
-      swordMouseDown = false;
-      document.body.style.cursor = 'default';
+      keys.clear(); sprintHeld = false; swordMouseDown = false; document.body.style.cursor = 'default';
     });
 
     canvas.addEventListener('mousedown', (e) => {
@@ -482,10 +618,7 @@
       lastMouseY = e.clientY;
       document.body.style.cursor = 'none';
     });
-    window.addEventListener('mouseup', () => {
-      swordMouseDown = false;
-      document.body.style.cursor = 'default';
-    });
+    window.addEventListener('mouseup', () => { swordMouseDown = false; document.body.style.cursor = 'default'; });
     window.addEventListener('mousemove', (e) => {
       if (!gameActive || !swordMouseDown) return;
       const dx = e.clientX - lastMouseX;
@@ -500,36 +633,22 @@
     const joyZone = document.getElementById('joyZone');
     const joyKnob = document.getElementById('joyKnob');
     let joyPointerId = null;
-    joyZone.addEventListener('pointerdown', (e) => {
-      joyPointerId = e.pointerId;
-      joyZone.setPointerCapture(e.pointerId);
-      updateJoy(e);
-    });
-    joyZone.addEventListener('pointermove', (e) => {
-      if (e.pointerId === joyPointerId) updateJoy(e);
-    });
+    joyZone.addEventListener('pointerdown', (e) => { joyPointerId = e.pointerId; joyZone.setPointerCapture(e.pointerId); updateJoy(e); });
+    joyZone.addEventListener('pointermove', (e) => { if (e.pointerId === joyPointerId) updateJoy(e); });
     joyZone.addEventListener('pointerup', (e) => {
-      if (e.pointerId === joyPointerId) {
-        joyPointerId = null;
-        joyVec = { x: 0, y: 0 };
-        joyKnob.style.transform = 'translate(0px, 0px)';
-      }
+      if (e.pointerId === joyPointerId) { joyPointerId = null; joyVec = { x: 0, y: 0 }; joyKnob.style.transform = 'translate(0px, 0px)'; }
     });
     function updateJoy(e) {
       const r = joyZone.getBoundingClientRect();
-      const cx = r.left + r.width / 2;
-      const cy = r.top + r.height / 2;
-      const maxR = 38;
-      let dx = e.clientX - cx;
-      let dy = e.clientY - cy;
+      let dx = e.clientX - (r.left + r.width / 2);
+      let dy = e.clientY - (r.top + r.height / 2);
       const dist = Math.hypot(dx, dy);
-      if (dist > maxR) { dx = (dx / dist) * maxR; dy = (dy / dist) * maxR; }
-      joyVec = { x: dx / maxR, y: dy / maxR };
+      if (dist > 38) { dx = (dx / dist) * 38; dy = (dy / dist) * 38; }
+      joyVec = { x: dx / 38, y: dy / 38 };
       joyKnob.style.transform = `translate(${dx}px, ${dy}px)`;
     }
 
-    const sprintBtn = document.getElementById('sprintBtn');
-    sprintBtn.addEventListener('pointerdown', () => { sprintHeld = true; });
+    document.getElementById('sprintBtn').addEventListener('pointerdown', () => { sprintHeld = true; });
     window.addEventListener('pointerup', () => { sprintHeld = false; });
 
     function rebuildPlayerTier(tierIdx, announce = false) {
@@ -541,7 +660,6 @@
       playerKnight.root.position.copy(pos);
       playerKnight.root.rotation.y = rotY;
       scene.add(playerKnight.root);
-
       const t = WARRIOR_TIERS[playerTier];
       document.getElementById('tierBadge').textContent = `T${playerTier + 1} · ${t.name}`;
       if (announce) {
@@ -566,10 +684,7 @@
 
     function startGame() {
       playerName = (document.getElementById('nickInput').value || 'Knight').trim().slice(0, 14) || 'Knight';
-      playerKills = 0;
-      playerHP = 100;
-      stamina = 100;
-      exhausted = false;
+      playerKills = 0; playerHP = 100; stamina = 100; exhausted = false;
       playerKnight.root.visible = true;
       playerKnight.root.position.set(0, 0, 0);
       rebuildPlayerTier(0, false);
@@ -582,9 +697,7 @@
     }
 
     function returnToMenu() {
-      gameActive = false;
-      swordMouseDown = false;
-      sprintHeld = false;
+      gameActive = false; swordMouseDown = false; sprintHeld = false;
       document.body.style.cursor = 'default';
       document.getElementById('hud').style.display = 'none';
       document.getElementById('deathOverlay').style.display = 'none';
@@ -592,9 +705,7 @@
     }
 
     function onPlayerDeath() {
-      gameActive = false;
-      swordMouseDown = false;
-      document.body.style.cursor = 'default';
+      gameActive = false; swordMouseDown = false; document.body.style.cursor = 'default';
       playerKnight.root.visible = false;
       document.getElementById('deathStats').textContent =
         `Reached Tier ${playerTier + 1} (${WARRIOR_TIERS[playerTier].name}) with ${playerKills} kills.`;
@@ -604,9 +715,7 @@
     document.getElementById('playBtn').addEventListener('click', startGame);
     document.getElementById('respawnBtn').addEventListener('click', () => {
       if (socket && netConnected) socket.emit('respawn');
-      playerHP = 100;
-      playerKills = 0;
-      playerKnight.root.visible = true;
+      playerHP = 100; playerKills = 0; playerKnight.root.visible = true;
       document.getElementById('deathOverlay').style.display = 'none';
       document.getElementById('hud').style.display = 'block';
       gameActive = true;
@@ -620,6 +729,11 @@
       const dt = Math.min(0.05, (now - prevTime) / 1000);
       prevTime = now;
 
+      // Flickering torch flames
+      for (let i = 0; i < torchFlames.length; i++) {
+        torchFlames[i].scale.y = 0.85 + Math.sin(now * 0.014 + i * 1.9) * 0.22;
+      }
+
       for (let i = debris.length - 1; i >= 0; i--) {
         const d = debris[i];
         d.life -= dt;
@@ -628,15 +742,9 @@
         d.mesh.rotation.x += d.rotVel.x * dt;
         d.mesh.rotation.y += d.rotVel.y * dt;
         if (d.mesh.position.y < 0.35) {
-          d.mesh.position.y = 0.35;
-          d.vel.y *= -0.35;
-          d.vel.x *= 0.7;
-          d.vel.z *= 0.7;
+          d.mesh.position.y = 0.35; d.vel.y *= -0.35; d.vel.x *= 0.7; d.vel.z *= 0.7;
         }
-        if (d.life <= 0) {
-          scene.remove(d.mesh);
-          debris.splice(i, 1);
-        }
+        if (d.life <= 0) { scene.remove(d.mesh); debris.splice(i, 1); }
       }
 
       for (const entry of remoteKnights.values()) {
@@ -644,8 +752,7 @@
       }
 
       if (gameActive) {
-        let mx = joyVec.x;
-        let mz = joyVec.y;
+        let mx = joyVec.x, mz = joyVec.y;
         if (keys.has('KeyA') || keys.has('ArrowLeft')) mx -= 1;
         if (keys.has('KeyD') || keys.has('ArrowRight')) mx += 1;
         if (keys.has('KeyW') || keys.has('ArrowUp')) mz -= 1;
@@ -673,26 +780,17 @@
           playerKnight.root.position.z = (playerKnight.root.position.z / distFromCenter) * maxR;
         }
 
-        if (len > 0.05) {
-          playerKnight.root.rotation.y = Math.atan2(mx, mz);
-        }
+        if (len > 0.05) playerKnight.root.rotation.y = Math.atan2(mx, mz);
 
         swordSpeed = Math.max(0, swordSpeed - 35 * dt);
         playerKnight.armPivot.rotation.set(swordPitch, swordYaw, 0);
 
-        // PvP hit detection against other online players
         if (netConnected && socket && swordMouseDown && swordSpeed > 5 && now - lastHitTime > 260) {
           for (const [id, entry] of remoteKnights.entries()) {
             if (!entry.alive) continue;
-            const d = playerKnight.root.position.distanceTo(entry.root.position);
-            if (d < 3.6 + playerTier * 0.08) {
+            if (playerKnight.root.position.distanceTo(entry.root.position) < 3.6 + playerTier * 0.08) {
               lastHitTime = now;
-              socket.emit('hit', {
-                targetId: id,
-                damage: 50,
-                part: 'torso',
-                hitDir: { x: 0, y: 1, z: 0 }
-              });
+              socket.emit('hit', { targetId: id, damage: 50, part: 'torso', hitDir: { x: 0, y: 1, z: 0 } });
               break;
             }
           }
@@ -706,9 +804,7 @@
             rotY: playerKnight.root.rotation.y,
             isSprinting: canSprint,
             isSwinging: swordMouseDown && swordSpeed > 5,
-            swordPitch,
-            swordYaw,
-            swordSpeed
+            swordPitch, swordYaw, swordSpeed
           });
         }
 
